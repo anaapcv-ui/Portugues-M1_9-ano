@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌳 Jardim das Palavras — Resumo de Português</title>
+<style>
+  :root {
+    --verde-folha: #4a7c3a;
+    --verde-claro: #8bc275;
+    --verde-musgo: #2d5a1f;
+    --terracota: #c5664a;
+    --terracota-claro: #e89478;
+    --creme: #fdf6e8;
+    --creme-escuro: #f0e4cc;
+    --marrom: #6b4226;
+    --amarelo-postit: #fff4a3;
+    --vermelho-alerta: #d63b2e;
+    --azul-dica: #3a7ca5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(180deg, #f5ead0 0%, var(--creme) 100%);
+    color: var(--marrom);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  header.topo {
+    background: linear-gradient(135deg, var(--verde-folha), var(--verde-musgo));
+    color: var(--creme);
+    padding: 30px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(45,90,31,0.3);
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.topo::before {
+    content: "🌿";
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 2.5em;
+    opacity: 0.3;
+  }
+  header.topo::after {
+    content: "🌱";
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 2.5em;
+    opacity: 0.3;
+  }
+  header.topo h1 {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+  header.topo p { font-size: 1.05em; opacity: 0.95; }
+
+  /* Painel de progresso */
+  .painel-progresso {
+    background: var(--creme);
+    border: 2px dashed var(--verde-folha);
+    border-radius: 14px;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .salvamento-info {
+    font-size: 0.95em;
+    color: var(--verde-musgo);
+    flex: 1;
+    min-width: 200px;
+  }
+  .botoes-progresso { display: flex; gap: 8px; flex-wrap: wrap; }
+  .botoes-progresso button {
+    background: var(--verde-folha);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .botoes-progresso button:hover { background: var(--verde-musgo); transform: translateY(-1px); }
+  .botoes-progresso button.aviso { background: var(--terracota); }
+  .botoes-progresso button.aviso:hover { background: #a04a35; }
+
+  /* Navegação dos canteiros */
+  nav.canteiros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav.canteiros button {
+    background: var(--creme);
+    border: 3px solid var(--verde-folha);
+    color: var(--verde-musgo);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  nav.canteiros button:hover { background: var(--verde-claro); color: white; }
+  nav.canteiros button.ativo {
+    background: var(--verde-folha);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(45,90,31,0.3);
+  }
+
+  /* Canteiros */
+  .canteiro { display: none; animation: brotar 0.5s ease-out; }
+  .canteiro.ativo { display: block; }
+  @keyframes brotar {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .canteiro-titulo {
+    background: var(--terracota);
+    color: var(--creme);
+    padding: 18px 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    box-shadow: 0 4px 10px rgba(197,102,74,0.3);
+  }
+
+  .secao {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(107,66,38,0.1);
+    border-left: 6px solid var(--verde-folha);
+  }
+  .secao h3 {
+    color: var(--verde-musgo);
+    font-size: 1.35em;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--creme-escuro);
+  }
+  .secao h4 {
+    color: var(--terracota);
+    font-size: 1.1em;
+    margin: 15px 0 10px;
+  }
+  .secao p, .secao li { font-size: 1.05em; margin-bottom: 10px; }
+  .secao ul, .secao ol { margin-left: 25px; }
+  .secao li { margin-bottom: 8px; }
+
+  .destaque {
+    background: var(--creme-escuro);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: var(--verde-musgo);
+  }
+
+  /* Cards de regras */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 15px 0;
+  }
+  .card-regra {
+    background: linear-gradient(135deg, #ffffff, var(--creme));
+    border: 2px solid var(--verde-claro);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  .card-regra:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+  .card-regra .tipo {
+    display: inline-block;
+    background: var(--verde-folha);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .card-regra h5 { color: var(--verde-musgo); font-size: 1.1em; margin-bottom: 8px; }
+  .card-regra .exemplo {
+    background: white;
+    padding: 8px 12px;
+    border-left: 4px solid var(--terracota);
+    margin-top: 8px;
+    font-style: italic;
+    font-size: 0.95em;
+  }
+
+  /* Flip cards */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 15px 0;
+  }
+  .flip-card {
+    background: transparent;
+    height: 180px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  .flip-card.virado .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .flip-front {
+    background: linear-gradient(135deg, var(--verde-folha), var(--verde-musgo));
+    color: white;
+  }
+  .flip-front h5 { font-size: 1.2em; margin-bottom: 6px; }
+  .flip-front .virar-dica { font-size: 0.85em; opacity: 0.85; margin-top: 8px; }
+  .flip-back {
+    background: linear-gradient(135deg, var(--terracota), var(--terracota-claro));
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 0.95em;
+  }
+  .flip-back p { margin: 4px 0; }
+
+  /* Post-it dica */
+  .postit {
+    background: var(--amarelo-postit);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 15px 0;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.15);
+    transform: rotate(-1deg);
+    border-left: 4px solid #d4a017;
+    position: relative;
+  }
+  .postit::before {
+    content: "📌";
+    position: absolute;
+    top: -8px;
+    left: 15px;
+    font-size: 1.5em;
+  }
+  .postit strong { color: #7a5c00; }
+  .postit p { color: #4a3800; margin: 6px 0; }
+
+  /* Alerta pegadinha */
+  .pegadinha {
+    background: #fff0ee;
+    border: 2px solid var(--vermelho-alerta);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 15px 0;
+    position: relative;
+  }
+  .pegadinha::before {
+    content: "⚠️ PEGADINHA";
+    background: var(--vermelho-alerta);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    position: absolute;
+    top: -12px;
+    left: 15px;
+  }
+  .pegadinha p { color: #6b1f17; margin-top: 8px; }
+
+  /* Dica especial (azul) */
+  .dica-azul {
+    background: #e8f1f8;
+    border-left: 5px solid var(--azul-dica);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 15px 0;
+  }
+  .dica-azul strong { color: var(--azul-dica); }
+
+  /* Tabela bonita */
+  table.regras {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  table.regras th {
+    background: var(--verde-folha);
+    color: white;
+    padding: 12px;
+    text-align: left;
+  }
+  table.regras td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--creme-escuro);
+  }
+  table.regras tr:last-child td { border-bottom: none; }
+  table.regras tr:nth-child(even) { background: var(--creme); }
+
+  /* Quiz relâmpago */
+  .quiz-relampago {
+    background: linear-gradient(135deg, var(--creme), white);
+    border: 2px dashed var(--terracota);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .quiz-relampago h4 { color: var(--terracota); margin-bottom: 12px; }
+  .quiz-relampago .pergunta { font-weight: bold; margin-bottom: 10px; }
+  .quiz-relampago .opcoes { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-relampago .opcoes label {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .quiz-relampago .opcoes label:hover { border-color: var(--verde-claro); }
+  .quiz-relampago .opcoes label.correta {
+    background: #d4edc8;
+    border-color: var(--verde-folha);
+  }
+  .quiz-relampago .opcoes label.errada {
+    background: #f8d4d0;
+    border-color: var(--vermelho-alerta);
+  }
+  .quiz-relampago .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+  }
+  .quiz-relampago .feedback.visivel { display: block; }
+
+  footer.rodape {
+    text-align: center;
+    color: var(--marrom);
+    padding: 25px 15px;
+    font-size: 0.95em;
+    border-top: 2px dashed var(--verde-claro);
+    margin-top: 30px;
+  }
+
+  @media (max-width: 600px) {
+    header.topo h1 { font-size: 1.6em; }
+    .canteiro-titulo { font-size: 1.15em; padding: 14px 18px; }
+    nav.canteiros button { font-size: 0.9em; padding: 10px 14px; }
+    .flip-card { height: 200px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topo">
+    <h1>🌳 Jardim das Palavras</h1>
+    <p>Resumo de Português — Caps. 7, 8 e 9 | 9º ano</p>
+  </header>
+
+  <div class="painel-progresso">
+    <div class="salvamento-info" id="info-salvamento">💾 Carregando seu progresso…</div>
+    <div class="botoes-progresso">
+      <button onclick="exportarProgresso()">📥 Exportar</button>
+      <button onclick="document.getElementById('importar-arquivo').click()">📤 Importar</button>
+      <input type="file" id="importar-arquivo" accept=".json" style="display:none" onchange="importarProgresso(event)">
+      <button class="aviso" onclick="zerarTudo()">🗑️ Zerar</button>
+    </div>
+  </div>
+
+  <nav class="canteiros">
+    <button class="btn-canteiro ativo" data-canteiro="c1">🌱 Canteiro 1 — Composição</button>
+    <button class="btn-canteiro" data-canteiro="c2">🌿 Canteiro 2 — Novas palavras</button>
+    <button class="btn-canteiro" data-canteiro="c3">🌳 Canteiro 3 — Frases</button>
+  </nav>
+
+  <!-- ================================ CANTEIRO 1 ================================ -->
+  <section class="canteiro ativo" id="c1">
+    <div class="canteiro-titulo">🌱 Canteiro 1 — Como as palavras se juntam</div>
+
+    <div class="secao">
+      <h3>🌰 A semente: o que é palavra composta</h3>
+      <p>Palavras <span class="destaque">compostas</span> são aquelas formadas pela junção de <strong>duas ou mais palavras primitivas</strong> (chamadas de <strong>radicais</strong>).</p>
+      <p>É como pegar duas sementes diferentes e plantar juntas para crescer uma planta nova.</p>
+
+      <div class="dica-azul">
+        <strong>🌿 Diferença entre composição e derivação:</strong>
+        <p>• <strong>Derivação</strong>: usa <em>UM</em> radical + afixos (prefixo, sufixo). Ex: <em>infeliz</em> = in + feliz</p>
+        <p>• <strong>Composição</strong>: une <em>DOIS OU MAIS</em> radicais. Ex: <em>passatempo</em> = passa + tempo</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌿 Os dois jeitos de juntar palavras</h3>
+
+      <div class="cards-grid">
+        <div class="card-regra">
+          <span class="tipo">Justaposição</span>
+          <h5>Junta SEM perder nada</h5>
+          <p>As palavras grudam uma na outra <strong>sem mudar nenhuma letra</strong>. Cada palavrinha continua inteirinha.</p>
+          <div class="exemplo">segunda-feira, pé-de-cabra, meio-campo, batata-doce, tira-teima, guarda-chuva</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">Aglutinação</span>
+          <h5>Junta PERDENDO pedaços</h5>
+          <p>As palavras se fundem e <strong>perdem letras ou sons</strong> no caminho. Ficam tão grudadas que viram uma só.</p>
+          <div class="exemplo">vinagre = vinho + acre<br>fidalgo = filho + de + algo<br>boquiaberto = boca + aberta<br>planalto = plano + alto<br>embora = em + boa + hora</div>
+        </div>
+      </div>
+
+      <div class="postit">
+        <strong>💡 Dica de prova — Como diferenciar rapidinho:</strong>
+        <p>Olhe se as palavras originais aparecem <strong>inteirinhas</strong>: se sim, é <strong>justaposição</strong>. Se você consegue ver que <strong>caíram letras</strong> no meio, é <strong>aglutinação</strong>.</p>
+        <p>Teste: <em>"girassol"</em> = gira + sol → as duas estão inteiras? SIM → <strong>justaposição</strong> ✓</p>
+        <p>Teste: <em>"aguardente"</em> = água + ardente → caiu o "a" final de água → <strong>aglutinação</strong> ✓</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌻 Vire os cards e teste sua memória</h3>
+      <p style="font-size:0.95em; color:var(--marrom); margin-bottom:12px;">Clique em cada card para ver a resposta:</p>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>passatempo</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>JUSTAPOSIÇÃO</strong></p>
+              <p>passa + tempo</p>
+              <p>(as duas inteiras)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>aguardente</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>AGLUTINAÇÃO</strong></p>
+              <p>água + ardente</p>
+              <p>(perdeu o "a" de água)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>couve-flor</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>JUSTAPOSIÇÃO</strong></p>
+              <p>couve + flor</p>
+              <p>(as duas inteiras, com hífen)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>planalto</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>AGLUTINAÇÃO</strong></p>
+              <p>plano + alto</p>
+              <p>(perdeu o "o" de plano)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>pernilongo</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>AGLUTINAÇÃO</strong></p>
+              <p>perna + longo</p>
+              <p>(o "a" virou "i")</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>guarda-chuva</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>JUSTAPOSIÇÃO</strong></p>
+              <p>guarda + chuva</p>
+              <p>(as duas inteiras)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌾 Plural das palavras compostas — as regras do jardineiro</h3>
+      <p>Pluralizar palavra composta tem regras especiais. Vamos por partes:</p>
+
+      <table class="regras">
+        <thead>
+          <tr><th>Tipo</th><th>Regra</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Substantivo + substantivo</strong></td>
+            <td>Os dois vão para o plural</td>
+            <td>couve-flor → couve<strong>s</strong>-flor<strong>es</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Substantivo + adjetivo</strong><br>(ou ao contrário)</td>
+            <td>Os dois vão para o plural</td>
+            <td>obra-prima → obra<strong>s</strong>-prima<strong>s</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Verbo + qualquer coisa</strong></td>
+            <td>O verbo NÃO muda. Só pluraliza o que vem depois</td>
+            <td>guarda-chuva → guarda-chuva<strong>s</strong><br>(NÃO guardas-chuvas!)</td>
+          </tr>
+          <tr>
+            <td><strong>Advérbio + qualquer coisa</strong></td>
+            <td>O advérbio NÃO muda</td>
+            <td>abaixo-assinado → abaixo-assinado<strong>s</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Palavra repetida</strong> (ou onomatopeia)</td>
+            <td>Só a SEGUNDA pluraliza</td>
+            <td>tico-tico → tico-tico<strong>s</strong><br>reco-reco → reco-reco<strong>s</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Com preposição</strong> "sem", "de", "do"</td>
+            <td>Só a PRIMEIRA pluraliza</td>
+            <td>pé-de-moleque → pé<strong>s</strong>-de-moleque<br>mula-sem-cabeça → mula<strong>s</strong>-sem-cabeça</td>
+          </tr>
+          <tr>
+            <td><strong>Segundo elemento</strong> indica finalidade ou semelhança</td>
+            <td>Pode pluralizar os dois ou só o primeiro</td>
+            <td>banana-maçã → banana<strong>s</strong>-maçã (ou banana<strong>s</strong>-maçã<strong>s</strong>)<br>salário-família → salário<strong>s</strong>-família</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pegadinha">
+        <p><strong>Cuidado com "guarda"!</strong></p>
+        <p>• <strong>guarda-chuva</strong>: aqui "guarda" é VERBO (a coisa que guarda da chuva) → não pluraliza → <em>guarda-chuvas</em></p>
+        <p>• <strong>guarda-noturno</strong>: aqui "guarda" é SUBSTANTIVO (a pessoa, o vigia) → pluraliza → <em>guardas-noturnos</em></p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌷 Adjetivos compostos — plural diferente!</h3>
+
+      <table class="regras">
+        <thead>
+          <tr><th>Tipo</th><th>Regra</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dois adjetivos</strong></td>
+            <td>Só o ÚLTIMO vai para o plural</td>
+            <td>verde-claro → verde-claro<strong>s</strong><br>socioeconômico → socioeconômico<strong>s</strong><br>médico-hospitalar → médico-hospitalar<strong>es</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Adjetivo + substantivo</strong><br>(elemento final é substantivo)</td>
+            <td>NÃO mudam — ficam invariáveis</td>
+            <td>verde-bandeira → verde-bandeira<br>amarelo-canário → amarelo-canário</td>
+          </tr>
+          <tr>
+            <td><strong>Estrutura: cor + de + substantivo</strong></td>
+            <td>NÃO mudam — ficam invariáveis</td>
+            <td>cor-de-rosa → cor-de-rosa<br>cor de terra → cor de terra</td>
+          </tr>
+          <tr>
+            <td><strong>Casos especiais</strong></td>
+            <td>São invariáveis</td>
+            <td>azul-celeste, azul-marinho<br>(mas: <em>luso-brasileiro</em> → <em>luso-brasileiro<strong>s</strong></em>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="postit">
+        <strong>💡 Truque dos adjetivos compostos:</strong>
+        <p>Se o último for um SUBSTANTIVO disfarçado de cor (verde-bandeira = cor da bandeira, amarelo-canário = cor do canário), ele NÃO muda no plural. As camisetas continuam <em>verde-bandeira</em>, não "verde-bandeiras".</p>
+      </div>
+    </div>
+
+    <div class="quiz-relampago">
+      <h4>⚡ Quiz Relâmpago — Canteiro 1</h4>
+      <p class="pergunta">A palavra "girassol" foi formada por:</p>
+      <div class="opcoes" data-quiz="q1">
+        <label><input type="radio" name="q1" value="a"> a) Derivação</label>
+        <label><input type="radio" name="q1" value="b" data-correta="true"> b) Composição por justaposição</label>
+        <label><input type="radio" name="q1" value="c"> c) Composição por aglutinação</label>
+        <label><input type="radio" name="q1" value="d"> d) Onomatopeia</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-relampago">
+      <p class="pergunta">Qual é o plural correto de "guarda-chuva"?</p>
+      <div class="opcoes" data-quiz="q2">
+        <label><input type="radio" name="q2" value="a"> a) guardas-chuvas</label>
+        <label><input type="radio" name="q2" value="b"> b) guardas-chuva</label>
+        <label><input type="radio" name="q2" value="c" data-correta="true"> c) guarda-chuvas</label>
+        <label><input type="radio" name="q2" value="d"> d) guarda-chuva (não muda)</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ================================ CANTEIRO 2 ================================ -->
+  <section class="canteiro" id="c2">
+    <div class="canteiro-titulo">🌿 Canteiro 2 — Como novas palavras nascem no jardim</div>
+
+    <div class="secao">
+      <h3>🌱 Plantas novas brotando o tempo todo</h3>
+      <p>A língua é um jardim <strong>vivo</strong> — novas palavras nascem o tempo todo! Além da derivação e da composição, existem <span class="destaque">outros 7 jeitos</span> de criar palavras novas. Vamos conhecer cada um:</p>
+    </div>
+
+    <div class="secao">
+      <h3>🌸 Os 7 jeitos de criar palavras novas</h3>
+
+      <div class="cards-grid">
+        <div class="card-regra">
+          <span class="tipo">1. Neologismo</span>
+          <h5>Palavra inventada</h5>
+          <p>Quando alguém <strong>cria uma palavra nova</strong> de forma criativa ou poética. Às vezes pega, às vezes não.</p>
+          <div class="exemplo">"Mãe: Maternidade. Pai: Paternidade. Avó: <strong>Avodeidade</strong>?" (palavra inventada)</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">2. Onomatopeia</span>
+          <h5>Palavra que imita som</h5>
+          <p>Palavras criadas para <strong>representar sons</strong> da realidade.</p>
+          <div class="exemplo"><strong>Tibum!</strong> (som de pular na piscina)<br><strong>Chiiii…</strong>, <strong>Tic-tac</strong>, <strong>Au-au</strong></div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">3. Gíria</span>
+          <h5>Palavra de um grupo</h5>
+          <p>Criada por um <strong>grupo social ou profissional</strong> e que acaba sendo usada por mais gente.</p>
+          <div class="exemplo">"Vamos <strong>encaçapar</strong> mais um!" (gíria de pescador)<br>"<strong>Mor tempão</strong>" (gíria jovem para "muito tempo")</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">4. Estrangeirismo</span>
+          <h5>Palavra importada</h5>
+          <p>A gente <strong>empresta palavras de outras línguas</strong> e usa no português.</p>
+          <div class="exemplo">"Meu avô é <strong>expert</strong> em carnes!" (do inglês)<br><strong>show, shopping, jeans, jipes, mouse</strong></div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">5. Hibridismo</span>
+          <h5>Palavra de 2 línguas</h5>
+          <p>Une <strong>radicais de línguas diferentes</strong> para formar uma palavra nova.</p>
+          <div class="exemplo"><strong>televisão</strong> = tele (grego) + visão (latim)<br><strong>sambódromo</strong> = samba (português) + dromo (grego)</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">6. Abreviação</span>
+          <h5>Palavra encurtada</h5>
+          <p>Também chamada de <strong>redução</strong>. A palavra é "cortada" para ficar mais curta.</p>
+          <div class="exemplo"><strong>foto</strong> (de fotografia)<br><strong>moto</strong> (de motocicleta)<br><strong>refri</strong> (de refrigerante)<br><strong>cine</strong> (de cinematógrafo)<br><strong>aniver</strong> (de aniversário)</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">7. Sigla</span>
+          <h5>Iniciais juntas</h5>
+          <p>As <strong>letras iniciais</strong> de várias palavras se juntam para formar uma nova.</p>
+          <div class="exemplo"><strong>OVNI</strong> = Objeto Voador Não Identificado<br><strong>ENEM</strong> = Exame Nacional do Ensino Médio<br><strong>IBGE</strong> = Instituto Brasileiro de Geografia e Estatística</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🍃 Vire os cards — qual processo é cada um?</h3>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Shopping"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>ESTRANGEIRISMO</strong></p>
+              <p>(palavra emprestada do inglês)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Moto"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>ABREVIAÇÃO</strong></p>
+              <p>(redução de motocicleta)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Tibum!"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>ONOMATOPEIA</strong></p>
+              <p>(imita o som de pular na água)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"ONU"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>SIGLA</strong></p>
+              <p>(Organização das Nações Unidas)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Olhômetro"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>NEOLOGISMO</strong></p>
+              <p>(palavra inventada — medir "no olho")</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Automóvel"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>HIBRIDISMO</strong></p>
+              <p>auto (grego) + móvel (latim)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌺 Mudou o sentido? Isso também conta!</h3>
+      <p>Às vezes uma palavra que já existe <strong>ganha um novo sentido</strong>. Não foi criada uma palavra nova, mas o uso ficou diferente.</p>
+
+      <div class="dica-azul">
+        <strong>Exemplo do livro:</strong>
+        <p>A palavra <em>"show"</em> é um estrangeirismo do inglês que significa "espetáculo, apresentação".</p>
+        <p>Mas quando alguém diz <em>"Meu avô é show!"</em>, ela ganha um novo uso, com novo sentido (legal, incrível). Não é só vocabulário (lexical), é também sentido (semântico).</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌾 Ambiguidade sintática — quando a frase confunde</h3>
+      <p><span class="destaque">Ambiguidade</span> é quando uma frase pode ser entendida de <strong>mais de uma forma</strong>. Em textos artísticos pode ser legal, mas em textos que precisam ser claros, é um problema.</p>
+
+      <h4>Causa 1: Pronome sem dono claro</h4>
+      <p>Quando um pronome (como "seu", "sua", "que") pode se referir a mais de uma pessoa ou coisa.</p>
+
+      <div class="dica-azul">
+        <strong>Exemplo do livro:</strong>
+        <p><em>"A avó de Maria abriu seu novo livro para contar histórias."</em></p>
+        <p>De quem é o livro? Da avó ou da Maria? <strong>Não dá para saber</strong> — frase ambígua! ⚠️</p>
+      </div>
+
+      <h4>Causa 2: Advérbio mal colocado</h4>
+      <p>Quando um advérbio (sempre, frequentemente, rapidamente…) pode se referir a mais de uma parte da frase.</p>
+
+      <div class="dica-azul">
+        <strong>Exemplo do livro:</strong>
+        <p><em>"Brinco sempre com a minha irmã mais nova."</em></p>
+        <p>Eu brinco sempre (frequência)? Ou brinco só com a mais nova (excluindo as outras)? <strong>Ambíguo!</strong></p>
+      </div>
+
+      <div class="postit">
+        <strong>💡 Como evitar ambiguidade na prova:</strong>
+        <p>1. <strong>Reescreva</strong> deixando claro de quem ou do que está falando.</p>
+        <p>2. <strong>Mude a ordem</strong> das palavras se for advérbio confuso.</p>
+        <p>Ex: "Brinco sempre com a minha irmã mais nova" → "Sempre brinco com a minha irmã mais nova" (fica claro que é frequência).</p>
+      </div>
+
+      <div class="pegadinha">
+        <p><strong>Cuidado!</strong> A ambiguidade nem sempre é erro — em piadas, poesia e propaganda ela é um <strong>recurso de humor ou expressão</strong>. Só vira problema em textos que precisam de clareza (jornalístico, científico, escolar).</p>
+      </div>
+    </div>
+
+    <div class="quiz-relampago">
+      <h4>⚡ Quiz Relâmpago — Canteiro 2</h4>
+      <p class="pergunta">A palavra "FIFA" foi formada por:</p>
+      <div class="opcoes" data-quiz="q3">
+        <label><input type="radio" name="q3" value="a"> a) Estrangeirismo</label>
+        <label><input type="radio" name="q3" value="b" data-correta="true"> b) Sigla</label>
+        <label><input type="radio" name="q3" value="c"> c) Abreviação</label>
+        <label><input type="radio" name="q3" value="d"> d) Hibridismo</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-relampago">
+      <p class="pergunta">"Foto" (em vez de fotografia) é exemplo de:</p>
+      <div class="opcoes" data-quiz="q4">
+        <label><input type="radio" name="q4" value="a"> a) Sigla</label>
+        <label><input type="radio" name="q4" value="b"> b) Neologismo</label>
+        <label><input type="radio" name="q4" value="c" data-correta="true"> c) Abreviação</label>
+        <label><input type="radio" name="q4" value="d"> d) Onomatopeia</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ================================ CANTEIRO 3 ================================ -->
+  <section class="canteiro" id="c3">
+    <div class="canteiro-titulo">🌳 Canteiro 3 — Como as frases se organizam</div>
+
+    <div class="secao">
+      <h3>🌰 Frase: a unidade do jardim</h3>
+      <p><span class="destaque">Frase</span> é qualquer enunciado <strong>com sentido completo</strong> numa situação de comunicação. Pode ser longa ou curtinha — o que importa é fazer sentido.</p>
+
+      <ul>
+        <li><strong>"Pare"</strong> num cruzamento → tem sentido → é frase ✓</li>
+        <li><strong>"Pare"</strong> numa festa onde todos conversam → não tem sentido aí → NÃO é frase ✗</li>
+        <li><strong>"Precisamos de políticas para as pessoas com deficiência."</strong> → tem sentido → é frase ✓</li>
+      </ul>
+
+      <div class="postit">
+        <strong>💡 Truque:</strong>
+        <p>Frase pode ter UMA palavra, DUAS ou MUITAS. O que importa é o sentido, não o tamanho.</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌿 Dois tipos de frase: nominal e verbal</h3>
+
+      <div class="cards-grid">
+        <div class="card-regra">
+          <span class="tipo">Frase NOMINAL</span>
+          <h5>SEM verbo</h5>
+          <p>É uma frase que <strong>não tem verbo</strong>. Costuma ser bem curta e expressar emoção, exclamação ou destaque.</p>
+          <div class="exemplo">"Que surpresa!"<br>"Silêncio!"<br>"Claro!"<br>"Mitos na contratação de uma pessoa com deficiência."</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">Frase VERBAL</span>
+          <h5>COM verbo</h5>
+          <p>É a frase que <strong>tem pelo menos um verbo conjugado</strong>. A maioria das frases do dia a dia é verbal.</p>
+          <div class="exemplo">"Você auxiliou a pessoa com deficiência?"<br>"Respeite a diferença!"<br>"As pessoas estão reagindo bem."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌷 Período: a frase verbal com nome</h3>
+      <p>Toda <span class="destaque">frase verbal</span> também é chamada de <span class="destaque">período</span>. E o período pode ser:</p>
+
+      <div class="cards-grid">
+        <div class="card-regra">
+          <span class="tipo">Período SIMPLES</span>
+          <h5>Tem apenas 1 verbo</h5>
+          <p>O período é simples quando tem <strong>um único verbo</strong> (ou uma locução verbal que vale por um verbo só).</p>
+          <div class="exemplo">"A palestrante <strong>apresentou</strong> diversas estratégias."<br>(1 verbo = período simples)<br><br>"As pessoas <strong>estão reagindo</strong> bem."<br>(estão reagindo = reagem = 1 verbo = período simples)</div>
+        </div>
+
+        <div class="card-regra">
+          <span class="tipo">Período COMPOSTO</span>
+          <h5>Tem 2 ou mais verbos</h5>
+          <p>O período é composto quando tem <strong>mais de um verbo</strong>. Cada verbo demarca uma <strong>oração</strong> diferente.</p>
+          <div class="exemplo">"Cuidado também <strong>é estar</strong> junto."<br>(2 verbos = período composto)<br><br>"Quando <strong>ouço</strong> você, <strong>percebo</strong> a importância."<br>(2 verbos = 2 orações = período composto)</div>
+        </div>
+      </div>
+
+      <div class="dica-azul">
+        <strong>🔑 Regra de ouro:</strong>
+        <p><strong>Cada verbo demarca uma oração.</strong> Quer saber quantas orações tem o período? Conte os verbos!</p>
+        <p>3 verbos = 3 orações = período composto.</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌻 Cuidado com a locução verbal!</h3>
+      <p>Uma <span class="destaque">locução verbal</span> é quando <strong>2 verbos juntos funcionam como UM só</strong>. Nesse caso, ela conta como 1 verbo, não 2.</p>
+
+      <table class="regras">
+        <thead>
+          <tr><th>Frase</th><th>Tipo de período</th><th>Por quê?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Ele <strong>vai distribuir</strong> panfletos."</td>
+            <td>Simples</td>
+            <td>"Vai distribuir" = distribuirá (uma locução = 1 verbo)</td>
+          </tr>
+          <tr>
+            <td>"Eu não <strong>sei dizer</strong>."</td>
+            <td>Composto</td>
+            <td>"Sei" e "dizer" são 2 verbos independentes</td>
+          </tr>
+          <tr>
+            <td>"As pessoas <strong>estão lutando</strong>."</td>
+            <td>Simples</td>
+            <td>"Estão lutando" = lutam (locução = 1 verbo)</td>
+          </tr>
+          <tr>
+            <td>"<strong>Tenho</strong> de <strong>ir</strong>, mas <strong>volto</strong>."</td>
+            <td>Composto</td>
+            <td>3 verbos independentes = 3 orações</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pegadinha">
+        <p><strong>O teste da troca!</strong> Para saber se é locução verbal (= 1 verbo) ou 2 verbos independentes (= 2 orações):</p>
+        <p>• Tente trocar os 2 verbos por <strong>um único verbo no mesmo sentido</strong>.</p>
+        <p>• "Vai distribuir" → distribuirá ✓ (é locução = 1 verbo)</p>
+        <p>• "Sei dizer" → ??? não dá para trocar por um só → são 2 verbos independentes</p>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌼 Sinais de pontuação — os jardineiros da frase</h3>
+      <p>Existem 4 sinais que <strong>encerram frases</strong> em português. Cada um com uma função:</p>
+
+      <table class="regras">
+        <thead>
+          <tr><th>Sinal</th><th>Função</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>. (ponto-final)</strong></td>
+            <td>Declara algo</td>
+            <td>As pessoas precisam ser respeitadas.</td>
+          </tr>
+          <tr>
+            <td><strong>! (exclamação)</strong></td>
+            <td>Expressa um sentimento ou emoção</td>
+            <td>Poxa! Ninguém o ajudou!</td>
+          </tr>
+          <tr>
+            <td><strong>. ou !</strong> (final ou exclamação)</td>
+            <td>Faz pedido ou dá ordem</td>
+            <td>Poderia abrir esta porta, por favor.<br>Gostaria que abrisse a porta para mim!</td>
+          </tr>
+          <tr>
+            <td><strong>? (interrogação)</strong></td>
+            <td>Faz pergunta</td>
+            <td>Como posso ajudá-lo?</td>
+          </tr>
+          <tr>
+            <td><strong>… (reticências)</strong></td>
+            <td>Indica ideia inacabada ou que continua</td>
+            <td>Faltam rampas, o asfalto está instável, os veículos não são adaptados…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="secao">
+      <h3>🍀 Vire os cards — classifique cada frase</h3>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Que surpresa!"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>FRASE NOMINAL</strong></p>
+              <p>(não tem verbo)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Aprendi Libras."</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>PERÍODO SIMPLES</strong></p>
+              <p>(1 verbo: aprendi)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Aprendi Libras e conversei com surdos."</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>PERÍODO COMPOSTO</strong></p>
+              <p>(2 verbos = 2 orações)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Ele vai estudar."</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>PERÍODO SIMPLES</strong></p>
+              <p>"vai estudar" = estudará<br>(locução verbal = 1 verbo)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Silêncio!"</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>FRASE NOMINAL</strong></p>
+              <p>(é frase, mas não tem verbo)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('virado')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <h5>"Quando chove, fico em casa."</h5>
+              <p class="virar-dica">Clique para virar 🔄</p>
+            </div>
+            <div class="flip-back">
+              <p><strong>PERÍODO COMPOSTO</strong></p>
+              <p>(chove + fico = 2 verbos = 2 orações)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>🌿 Resumão final: o passo a passo</h3>
+      <ol style="font-size:1.05em; line-height:1.8;">
+        <li>É um enunciado com sentido? → é <strong>frase</strong> ✓</li>
+        <li>Tem verbo? <strong>NÃO</strong> → frase <strong>nominal</strong> | <strong>SIM</strong> → frase <strong>verbal</strong> (=período)</li>
+        <li>Conta quantos verbos tem (cuidado com locução verbal!):
+          <ul>
+            <li>1 verbo → <strong>período simples</strong></li>
+            <li>2 ou mais verbos → <strong>período composto</strong></li>
+          </ul>
+        </li>
+        <li>Cada verbo demarca uma <strong>oração</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-relampago">
+      <h4>⚡ Quiz Relâmpago — Canteiro 3</h4>
+      <p class="pergunta">"Os cegos poderem ter acesso à cultura." é um período:</p>
+      <div class="opcoes" data-quiz="q5">
+        <label><input type="radio" name="q5" value="a"> a) Composto, porque tem 3 verbos</label>
+        <label><input type="radio" name="q5" value="b" data-correta="true"> b) Simples, porque "poderem ter" é locução verbal (= terem)</label>
+        <label><input type="radio" name="q5" value="c"> c) Frase nominal</label>
+        <label><input type="radio" name="q5" value="d"> d) Não é frase</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-relampago">
+      <p class="pergunta">"Mitos na contratação de uma pessoa com deficiência." é:</p>
+      <div class="opcoes" data-quiz="q6">
+        <label><input type="radio" name="q6" value="a"> a) Período simples</label>
+        <label><input type="radio" name="q6" value="b"> b) Período composto</label>
+        <label><input type="radio" name="q6" value="c" data-correta="true"> c) Frase nominal (não tem verbo)</label>
+        <label><input type="radio" name="q6" value="d"> d) Não é frase</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    🌳 Bom estudo, jovem aprendiz! Volte sempre ao jardim para revisar. 🌱
+  </footer>
+</div>
+
+<script>
+  const CHAVE = 'resumo_portugues_jardim_v1';
+
+  // Navegação entre canteiros
+  document.querySelectorAll('.btn-canteiro').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-canteiro').forEach(b => b.classList.remove('ativo'));
+      document.querySelectorAll('.canteiro').forEach(c => c.classList.remove('ativo'));
+      btn.classList.add('ativo');
+      document.getElementById(btn.dataset.canteiro).classList.add('ativo');
+      salvar();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  // Flip cards — salvar quem está virado
+  document.querySelectorAll('.flip-card').forEach((card, idx) => {
+    card.dataset.indice = idx;
+    card.addEventListener('click', () => setTimeout(salvar, 100));
+  });
+
+  // Quiz relâmpago
+  document.querySelectorAll('.quiz-relampago').forEach(quiz => {
+    const opcoes = quiz.querySelector('.opcoes');
+    const feedback = quiz.querySelector('.feedback');
+    if (!opcoes) return;
+    opcoes.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const label = radio.closest('label');
+        const correta = radio.dataset.correta === 'true';
+        // Limpa estilos antigos
+        opcoes.querySelectorAll('label').forEach(l => {
+          l.classList.remove('correta','errada');
+        });
+        if (correta) {
+          label.classList.add('correta');
+          feedback.innerHTML = '✅ <strong>Muito bem!</strong> Resposta correta. 🌟';
+          feedback.style.background = '#d4edc8';
+          feedback.style.color = '#2d5a1f';
+        } else {
+          label.classList.add('errada');
+          // Mostra a correta
+          opcoes.querySelector('input[data-correta="true"]').closest('label').classList.add('correta');
+          feedback.innerHTML = '❌ <strong>Quase!</strong> A correta está em verde. Releia a regra e tente entender por quê.';
+          feedback.style.background = '#f8d4d0';
+          feedback.style.color = '#6b1f17';
+        }
+        feedback.classList.add('visivel');
+        salvar();
+      });
+    });
+  });
+
+  // Salvamento
+  function coletarEstado() {
+    const canteiroAtivo = document.querySelector('.btn-canteiro.ativo')?.dataset.canteiro || 'c1';
+    const flipsVirados = [];
+    document.querySelectorAll('.flip-card').forEach((card, idx) => {
+      if (card.classList.contains('virado')) flipsVirados.push(idx);
+    });
+    const respostas = {};
+    document.querySelectorAll('.quiz-relampago').forEach(quiz => {
+      const opcoes = quiz.querySelector('.opcoes');
+      if (!opcoes) return;
+      const nome = opcoes.dataset.quiz;
+      const selecionado = opcoes.querySelector('input[type="radio"]:checked');
+      if (selecionado) respostas[nome] = selecionado.value;
+    });
+    return {
+      canteiro: canteiroAtivo,
+      flips: flipsVirados,
+      respostas: respostas,
+      data: new Date().toISOString()
+    };
+  }
+
+  function salvar() {
+    try {
+      const estado = coletarEstado();
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+      atualizarInfoSalvamento(estado.data);
+    } catch(e) { console.error('Erro ao salvar:', e); }
+  }
+
+  function atualizarInfoSalvamento(dataISO) {
+    const info = document.getElementById('info-salvamento');
+    if (dataISO) {
+      const d = new Date(dataISO);
+      const formatado = d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+      info.innerHTML = '💾 Último salvamento: <strong>' + formatado + '</strong>';
+    } else {
+      info.innerHTML = '💾 Nenhum progresso salvo ainda. Comece a estudar! 🌱';
+    }
+  }
+
+  function restaurar() {
+    try {
+      const dados = localStorage.getItem(CHAVE);
+      if (!dados) { atualizarInfoSalvamento(null); return; }
+      const estado = JSON.parse(dados);
+      // Restaurar canteiro
+      if (estado.canteiro) {
+        document.querySelectorAll('.btn-canteiro').forEach(b => b.classList.remove('ativo'));
+        document.querySelectorAll('.canteiro').forEach(c => c.classList.remove('ativo'));
+        const btn = document.querySelector('.btn-canteiro[data-canteiro="' + estado.canteiro + '"]');
+        const sec = document.getElementById(estado.canteiro);
+        if (btn) btn.classList.add('ativo');
+        if (sec) sec.classList.add('ativo');
+      }
+      // Restaurar flips
+      if (estado.flips) {
+        document.querySelectorAll('.flip-card').forEach((card, idx) => {
+          if (estado.flips.includes(idx)) card.classList.add('virado');
+        });
+      }
+      // Restaurar respostas dos quizzes
+      if (estado.respostas) {
+        Object.keys(estado.respostas).forEach(nome => {
+          const valor = estado.respostas[nome];
+          const radio = document.querySelector('input[name="' + nome + '"][value="' + valor + '"]');
+          if (radio) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change'));
+          }
+        });
+      }
+      atualizarInfoSalvamento(estado.data);
+    } catch(e) { console.error('Erro ao restaurar:', e); }
+  }
+
+  function exportarProgresso() {
+    const estado = coletarEstado();
+    const blob = new Blob([JSON.stringify(estado, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'resumo_portugues_progresso.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarProgresso(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = (e) => {
+      try {
+        const estado = JSON.parse(e.target.result);
+        localStorage.setItem(CHAVE, JSON.stringify(estado));
+        location.reload();
+      } catch(err) {
+        alert('Arquivo inválido. Tente outro.');
+      }
+    };
+    leitor.readAsText(arquivo);
+  }
+
+  function zerarTudo() {
+    if (confirm('Tem certeza que quer zerar TODO o progresso? Essa ação não pode ser desfeita.')) {
+      localStorage.removeItem(CHAVE);
+      location.reload();
+    }
+  }
+
+  // Inicialização
+  document.addEventListener('DOMContentLoaded', restaurar);
+</script>
+
+</body>
+</html>

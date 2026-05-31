@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Simulado — Português 9º ano</title>
+<style>
+  :root {
+    --azul-escuro: #1a3a5c;
+    --azul-medio: #2d5a8a;
+    --azul-claro: #5a8bbd;
+    --vermelho: #c33124;
+    --vermelho-escuro: #8a1f15;
+    --creme: #fdf6e8;
+    --creme-escuro: #f0e4cc;
+    --marrom: #6b4226;
+    --amarelo: #fff4a3;
+    --verde-ok: #4a7c3a;
+    --cinza: #888;
+    --cinza-claro: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(180deg, #e8eef5 0%, #f5ead0 100%);
+    color: var(--marrom);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* HEADER AZUL ESCURO — padrão simulado */
+  header.topo {
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    color: white;
+    padding: 28px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(26,58,92,0.4);
+    margin-bottom: 20px;
+  }
+  header.topo h1 { font-size: 2em; margin-bottom: 6px; }
+  header.topo p { font-size: 1em; opacity: 0.95; }
+
+  /* Painel de progresso */
+  .painel-progresso {
+    background: white;
+    border: 2px dashed var(--azul-medio);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .salvamento-info { font-size: 0.92em; color: var(--azul-escuro); flex: 1; min-width: 200px; }
+  .botoes-progresso { display: flex; gap: 8px; flex-wrap: wrap; }
+  .botoes-progresso button {
+    background: var(--azul-medio); color: white; border: none;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    font-size: 0.88em; font-family: inherit;
+  }
+  .botoes-progresso button:hover { background: var(--azul-escuro); }
+  .botoes-progresso button.aviso { background: var(--vermelho); }
+
+  /* BARRA VERMELHA de progresso */
+  .barra-respostas {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .barra-respostas-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: var(--vermelho-escuro);
+    font-weight: bold;
+  }
+  .barra-fora { background: var(--cinza-claro); height: 14px; border-radius: 8px; overflow: hidden; }
+  .barra-dentro {
+    background: linear-gradient(90deg, var(--vermelho), #e85544);
+    height: 100%; width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Aviso */
+  .aviso-importante {
+    background: #fff8d8;
+    border: 2px solid #d4a017;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+  }
+  .aviso-importante strong { color: #7a5c00; }
+
+  /* Questão */
+  .questao {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--azul-claro);
+  }
+  .questao.respondida { border-left-color: var(--azul-medio); }
+  .questao-numero {
+    display: inline-block;
+    background: var(--azul-medio);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .questao-enunciado {
+    font-size: 1.05em;
+    margin-bottom: 14px;
+    color: var(--marrom);
+  }
+  .questao-enunciado .grifo {
+    background: var(--amarelo);
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+
+  /* ALTERNATIVAS (múltipla escolha + numeral romano) */
+  .alternativas { display: flex; flex-direction: column; gap: 8px; }
+  .alternativa {
+    background: #f8f5ee;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .alternativa:hover { border-color: var(--azul-claro); background: white; }
+  .alternativa input { margin-top: 4px; }
+  .alternativa label { cursor: pointer; flex: 1; }
+  .alternativa.selecionada {
+    background: white;
+    border-color: var(--azul-medio);
+  }
+
+  /* ITENS V/F e SOMATÓRIO */
+  .itens-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-vf, .item-soma {
+    background: #f8f5ee;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .item-soma .valor {
+    background: var(--azul-medio);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+    font-family: 'Courier New', monospace;
+  }
+  .item-vf .selecao, .item-soma .selecao {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .item-vf .selecao button, .item-soma .selecao button {
+    background: white;
+    border: 2px solid var(--cinza);
+    color: var(--cinza);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .item-vf .selecao button:hover, .item-soma .selecao button:hover {
+    border-color: var(--azul-medio); color: var(--azul-medio);
+  }
+  .item-vf .selecao button.escolhido-v, .item-soma .selecao button.escolhido-v {
+    background: var(--verde-ok); border-color: var(--verde-ok); color: white;
+  }
+  .item-vf .selecao button.escolhido-f, .item-soma .selecao button.escolhido-f {
+    background: var(--vermelho); border-color: var(--vermelho); color: white;
+  }
+  .item-vf .texto-item, .item-soma .texto-item {
+    flex: 1;
+  }
+  .total-soma {
+    margin-top: 12px;
+    background: var(--azul-escuro);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .total-soma .num {
+    background: white;
+    color: var(--azul-escuro);
+    padding: 4px 14px;
+    border-radius: 8px;
+    margin-left: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2em;
+  }
+
+  /* PÓS-ENVIO */
+  body.enviado .alternativa, body.enviado .item-vf, body.enviado .item-soma { pointer-events: none; }
+  body.enviado .item-vf .selecao button, body.enviado .item-soma .selecao button { pointer-events: none; }
+
+  body.enviado .alternativa.correta {
+    background: #d4edc8; border-color: var(--verde-ok);
+  }
+  body.enviado .alternativa.errada {
+    background: #e8e8e8; border-color: var(--cinza); color: #555;
+  }
+  body.enviado .alternativa.correta::before { content: "✅ "; font-size: 1.1em; }
+  body.enviado .alternativa.errada.selecionada::before { content: "❌ "; font-size: 1.1em; }
+
+  body.enviado .item-vf.acerto, body.enviado .item-soma.acerto {
+    background: #d4edc8; border-color: var(--verde-ok);
+  }
+  body.enviado .item-vf.erro, body.enviado .item-soma.erro {
+    background: #fde0dc; border-color: var(--vermelho);
+  }
+  body.enviado .marcador-correto {
+    display: inline-block;
+    background: var(--verde-ok);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    margin-left: 8px;
+    font-weight: bold;
+  }
+
+  /* Explicação */
+  .explicacao {
+    display: none;
+    background: #eef3f9;
+    border-left: 4px solid var(--azul-medio);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 0.95em;
+  }
+  body.gabarito-liberado .explicacao { display: block; }
+  .explicacao strong { color: var(--azul-escuro); }
+
+  /* Botão enviar VERMELHO */
+  .botao-enviar-wrapper {
+    text-align: center;
+    margin: 30px 0;
+  }
+  .botao-enviar {
+    background: var(--vermelho);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(195,49,36,0.4);
+    transition: all 0.2s;
+  }
+  .botao-enviar:hover:not(:disabled) { background: var(--vermelho-escuro); transform: translateY(-2px); }
+  .botao-enviar:disabled {
+    background: var(--cinza); cursor: not-allowed; box-shadow: none;
+  }
+
+  /* Barra de código sticky */
+  .barra-codigo {
+    display: none;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  body.enviado .barra-codigo { display: block; }
+  .barra-codigo .codigo {
+    font-family: 'Courier New', monospace;
+    font-size: 1.6em;
+    font-weight: bold;
+    background: white;
+    color: var(--vermelho-escuro);
+    padding: 6px 18px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 6px 0;
+    letter-spacing: 2px;
+  }
+  .barra-codigo input {
+    width: 220px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1em;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 0 8px;
+  }
+  .barra-codigo button {
+    background: white;
+    color: var(--vermelho-escuro);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .barra-codigo .mensagem-erro {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    display: none;
+  }
+  body.gabarito-liberado .barra-codigo {
+    background: linear-gradient(135deg, var(--verde-ok), #6ba052);
+  }
+  body.gabarito-liberado .barra-codigo .area-codigo { display: none; }
+  body.gabarito-liberado .barra-codigo::after {
+    content: "✅ Gabarito liberado! Role para ver as explicações.";
+    display: block;
+    font-size: 1.1em;
+    font-weight: bold;
+  }
+
+  /* Resultado */
+  .resultado {
+    display: none;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    color: white;
+    border-radius: 16px;
+    padding: 30px 24px;
+    margin: 25px 0;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(26,58,92,0.4);
+  }
+  body.gabarito-liberado .resultado { display: block; }
+  .resultado h2 { margin-bottom: 14px; font-size: 1.7em; }
+  .resultado .placar {
+    font-size: 3em;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  .resultado p { font-size: 1.05em; margin: 6px 0; }
+
+  footer.rodape {
+    text-align: center;
+    color: var(--marrom);
+    padding: 25px 15px;
+    font-size: 0.95em;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="barra-codigo">
+  <div class="area-codigo">
+    <p>🎯 <strong>Simulado enviado!</strong> Mostre o código abaixo para sua mãe:</p>
+    <div class="codigo" id="codigo-display">SIM-PT-X9</div>
+    <p style="margin-top:10px;">Mãe, digite o código aqui:</p>
+    <input type="text" id="input-codigo" placeholder="SIM-PT-X9" maxlength="9">
+    <button onclick="liberarGabarito()">Liberar</button>
+    <div class="mensagem-erro" id="erro-codigo">❌ Código incorreto.</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="topo">
+    <h1>📝 Simulado — Português</h1>
+    <p>9º ano | Caps. 7, 8 e 9 — 30 questões 📚</p>
+  </header>
+
+  <div class="painel-progresso">
+    <div class="salvamento-info" id="info-salvamento">💾 Carregando seu progresso…</div>
+    <div class="botoes-progresso">
+      <button onclick="exportarProgresso()">📥 Exportar</button>
+      <button onclick="document.getElementById('importar-arquivo').click()">📤 Importar</button>
+      <input type="file" id="importar-arquivo" accept=".json" style="display:none" onchange="importarProgresso(event)">
+      <button class="aviso" onclick="zerarTudo()">🗑️ Zerar</button>
+    </div>
+  </div>
+
+  <div class="barra-respostas">
+    <div class="barra-respostas-info">
+      <span>📝 Respondidas</span>
+      <span><span id="contador-resp">0</span> de 30</span>
+    </div>
+    <div class="barra-fora"><div class="barra-dentro" id="barra-resp"></div></div>
+  </div>
+
+  <div class="aviso-importante">
+    <strong>⚠️ Atenção!</strong> Responda TODAS as 30 questões antes de enviar. Cada questão tem um formato diferente — leia o comando com calma. Depois do envio, não dá mais para mudar. O gabarito só aparece com o código de liberação.
+  </div>
+
+  <div id="simulado-container">
+
+    <!-- ========== Q1 — Múltipla escolha ========== -->
+    <div class="questao" data-questao="1" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 1</span>
+      <p class="questao-enunciado">A palavra <span class="grifo">"fidalgo"</span> foi formada pela junção de "filho + de + algo", com perdas fonéticas. Esse processo se chama:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q1" value="a"><label>a) Derivação prefixal</label></div>
+        <div class="alternativa"><input type="radio" name="q1" value="b"><label>b) Composição por aglutinação</label></div>
+        <div class="alternativa"><input type="radio" name="q1" value="c"><label>c) Composição por justaposição</label></div>
+        <div class="alternativa"><input type="radio" name="q1" value="d"><label>d) Estrangeirismo</label></div>
+        <div class="alternativa"><input type="radio" name="q1" value="e"><label>e) Onomatopeia</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> Houve perdas e fusões fonéticas (filho → fi, de → d, algo → algo), então é aglutinação.</div>
+    </div>
+
+    <!-- ========== Q2 — V/F ========== -->
+    <div class="questao" data-questao="2" data-tipo="vf">
+      <span class="questao-numero">Questão 2</span>
+      <p class="questao-enunciado">Sobre a formação de palavras, julgue os itens:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">A composição une dois ou mais radicais para formar uma nova palavra.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="F">
+          <div class="texto-item">Na justaposição, sempre há perda de letras das palavras originais.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="V">
+          <div class="texto-item">"Beija-flor" é um exemplo de composição por justaposição.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="V">
+          <div class="texto-item">Na aglutinação, há perdas ou adaptações fonéticas dos radicais originais.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, F, V, V.</strong> Só a 2 é falsa — na JUSTAPOSIÇÃO não há perda; quem perde letras é a aglutinação.</div>
+    </div>
+
+    <!-- ========== Q3 — Numeral romano ========== -->
+    <div class="questao" data-questao="3" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 3</span>
+      <p class="questao-enunciado">Analise as palavras a seguir quanto ao processo de formação:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. ENEM<br>
+        II. moto (de motocicleta)<br>
+        III. televisão<br>
+        IV. tibum
+      </p>
+      <p class="questao-enunciado">A correspondência correta entre as palavras e seus processos de formação está em:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q3" value="a"><label>a) I-Abreviação, II-Sigla, III-Hibridismo, IV-Onomatopeia</label></div>
+        <div class="alternativa"><input type="radio" name="q3" value="b"><label>b) I-Sigla, II-Abreviação, III-Hibridismo, IV-Onomatopeia</label></div>
+        <div class="alternativa"><input type="radio" name="q3" value="c"><label>c) I-Sigla, II-Abreviação, III-Estrangeirismo, IV-Gíria</label></div>
+        <div class="alternativa"><input type="radio" name="q3" value="d"><label>d) I-Abreviação, II-Sigla, III-Onomatopeia, IV-Hibridismo</label></div>
+        <div class="alternativa"><input type="radio" name="q3" value="e"><label>e) I-Hibridismo, II-Onomatopeia, III-Sigla, IV-Abreviação</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> ENEM (iniciais) = sigla. Moto (encurta motocicleta) = abreviação. Televisão (grego + latim) = hibridismo. Tibum (imita som de queda) = onomatopeia.</div>
+    </div>
+
+    <!-- ========== Q4 — Somatório ========== -->
+    <div class="questao" data-questao="4" data-tipo="soma">
+      <span class="questao-numero">Questão 4</span>
+      <p class="questao-enunciado">Sobre o plural das palavras compostas, é correto afirmar que:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">"Guarda-chuva" pluraliza apenas a segunda palavra: "guarda-chuvas".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="V">
+          <div class="valor">02</div>
+          <div class="texto-item">"Pé-de-moleque" pluraliza apenas a primeira palavra: "pés-de-moleque".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="F">
+          <div class="valor">04</div>
+          <div class="texto-item">"Guarda-noturno" não pluraliza nenhuma das duas palavras: continua "guarda-noturno".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="V">
+          <div class="valor">08</div>
+          <div class="texto-item">"Tico-tico" pluraliza apenas a segunda palavra: "tico-ticos".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="F">
+          <div class="valor">16</div>
+          <div class="texto-item">"Couve-flor" não muda no plural porque o segundo elemento é um substantivo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q4">00</span></div>
+      <div class="explicacao"><strong>Resposta: 11 (01+02+08).</strong> Item 04 é falso: "guarda-noturno" pluraliza as duas → "guardas-noturnos" (aqui "guarda" é substantivo, o vigia). Item 16 é falso: "couve-flor" pluraliza as duas → "couves-flores" (são dois substantivos).</div>
+    </div>
+
+    <!-- ========== Q5 — V/F ========== -->
+    <div class="questao" data-questao="5" data-tipo="vf">
+      <span class="questao-numero">Questão 5</span>
+      <p class="questao-enunciado">Sobre frase e período, julgue:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">Toda frase com sentido completo, mesmo sem verbo, é considerada uma frase.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="V">
+          <div class="texto-item">"Que lindo dia!" é uma frase nominal.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="F">
+          <div class="texto-item">O período composto é aquele que não tem nenhum verbo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="V">
+          <div class="texto-item">Cada verbo de um período demarca a presença de uma oração.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, V, F, V.</strong> O item 3 é falso — período composto tem MAIS DE UM verbo. Frase sem verbo é nominal.</div>
+    </div>
+
+    <!-- ========== Q6 — MC ========== -->
+    <div class="questao" data-questao="6" data-tipo="me" data-correta="c">
+      <span class="questao-numero">Questão 6</span>
+      <p class="questao-enunciado">A frase <span class="grifo">"Vi a menina com o telescópio"</span> apresenta:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q6" value="a"><label>a) Onomatopeia, porque "telescópio" imita um som.</label></div>
+        <div class="alternativa"><input type="radio" name="q6" value="b"><label>b) Estrangeirismo, porque "telescópio" vem do inglês.</label></div>
+        <div class="alternativa"><input type="radio" name="q6" value="c"><label>c) Ambiguidade sintática, porque pode-se interpretar de duas formas: quem estava com o telescópio?</label></div>
+        <div class="alternativa"><input type="radio" name="q6" value="d"><label>d) Frase nominal, porque não tem verbo.</label></div>
+        <div class="alternativa"><input type="radio" name="q6" value="e"><label>e) Período composto, porque tem duas orações.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: C.</strong> A frase pode significar (1) "Eu, usando um telescópio, vi a menina" ou (2) "Vi a menina que tinha um telescópio". Mais de uma leitura = ambiguidade sintática.</div>
+    </div>
+
+    <!-- ========== Q7 — Numeral Romano ========== -->
+    <div class="questao" data-questao="7" data-tipo="me" data-correta="d">
+      <span class="questao-numero">Questão 7</span>
+      <p class="questao-enunciado">Considere os enunciados:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. As crianças brincam no parque.<br>
+        II. Que dia maravilhoso!<br>
+        III. Quando chegou, todos aplaudiram.<br>
+        IV. Silêncio absoluto.
+      </p>
+      <p class="questao-enunciado">São frases NOMINAIS apenas:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q7" value="a"><label>a) I e II</label></div>
+        <div class="alternativa"><input type="radio" name="q7" value="b"><label>b) I e III</label></div>
+        <div class="alternativa"><input type="radio" name="q7" value="c"><label>c) II e III</label></div>
+        <div class="alternativa"><input type="radio" name="q7" value="d"><label>d) II e IV</label></div>
+        <div class="alternativa"><input type="radio" name="q7" value="e"><label>e) I e IV</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: D.</strong> Frase nominal é a que NÃO tem verbo. I tem "brincam" (verbal); II não tem verbo (nominal); III tem "chegou" e "aplaudiram" (verbal); IV não tem verbo (nominal).</div>
+    </div>
+
+    <!-- ========== Q8 — MC ========== -->
+    <div class="questao" data-questao="8" data-tipo="me" data-correta="a">
+      <span class="questao-numero">Questão 8</span>
+      <p class="questao-enunciado">A palavra "encaçapar" no contexto <span class="grifo">"Vamos encaçapar mais um!"</span>, dita por um pescador, é exemplo de:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q8" value="a"><label>a) Gíria</label></div>
+        <div class="alternativa"><input type="radio" name="q8" value="b"><label>b) Onomatopeia</label></div>
+        <div class="alternativa"><input type="radio" name="q8" value="c"><label>c) Sigla</label></div>
+        <div class="alternativa"><input type="radio" name="q8" value="d"><label>d) Hibridismo</label></div>
+        <div class="alternativa"><input type="radio" name="q8" value="e"><label>e) Abreviação</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: A.</strong> "Encaçapar" é uma palavra criada por um grupo profissional (pescadores) e incorporada à linguagem comum desse grupo. Isso é gíria.</div>
+    </div>
+
+    <!-- ========== Q9 — Somatório ========== -->
+    <div class="questao" data-questao="9" data-tipo="soma">
+      <span class="questao-numero">Questão 9</span>
+      <p class="questao-enunciado">Sobre os processos de formação de palavras, marque as afirmações corretas:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">"Avodeidade" é um neologismo, palavra inventada de forma criativa.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="F">
+          <div class="valor">02</div>
+          <div class="texto-item">A palavra "show" usada no português é um hibridismo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="V">
+          <div class="valor">04</div>
+          <div class="texto-item">"IBGE" é uma sigla formada pelas iniciais de Instituto Brasileiro de Geografia e Estatística.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="V">
+          <div class="valor">08</div>
+          <div class="texto-item">"Cine" (de cinematógrafo) é uma abreviação.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="F">
+          <div class="valor">16</div>
+          <div class="texto-item">"Auau" (latido de cachorro) é uma sigla.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q9">00</span></div>
+      <div class="explicacao"><strong>Resposta: 13 (01+04+08).</strong> Item 02 falso: "show" é estrangeirismo (vem inteira do inglês). Item 16 falso: "auau" é onomatopeia (imita som).</div>
+    </div>
+
+    <!-- ========== Q10 — MC ========== -->
+    <div class="questao" data-questao="10" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 10</span>
+      <p class="questao-enunciado">O período <span class="grifo">"Os alunos aprenderam Libras e fizeram apresentações na escola"</span> é classificado como:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q10" value="a"><label>a) Frase nominal</label></div>
+        <div class="alternativa"><input type="radio" name="q10" value="b"><label>b) Período composto (2 verbos, 2 orações)</label></div>
+        <div class="alternativa"><input type="radio" name="q10" value="c"><label>c) Período simples (1 verbo)</label></div>
+        <div class="alternativa"><input type="radio" name="q10" value="d"><label>d) Não é frase</label></div>
+        <div class="alternativa"><input type="radio" name="q10" value="e"><label>e) Locução verbal de 1 verbo só</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> Há 2 verbos independentes: "aprenderam" e "fizeram". Dois verbos = duas orações = período composto.</div>
+    </div>
+
+    <!-- ========== Q11 — V/F ========== -->
+    <div class="questao" data-questao="11" data-tipo="vf">
+      <span class="questao-numero">Questão 11</span>
+      <p class="questao-enunciado">Sobre a composição de palavras, julgue os itens:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">"Girassol" é formada por justaposição (gira + sol).</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="V">
+          <div class="texto-item">"Aguardente" é formada por aglutinação (água + ardente), com perda fonética.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="F">
+          <div class="texto-item">"Infeliz" é uma palavra formada por composição.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="V">
+          <div class="texto-item">"Pernilongo" é formada por aglutinação (perna + longo, com o "a" virando "i").</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, V, F, V.</strong> Item 3 é falso: "infeliz" é formada por DERIVAÇÃO prefixal (in- + feliz), não composição. Composição precisa de pelo menos dois radicais; "in-" é prefixo, não radical.</div>
+    </div>
+
+    <!-- ========== Q12 — Numeral Romano ========== -->
+    <div class="questao" data-questao="12" data-tipo="me" data-correta="c">
+      <span class="questao-numero">Questão 12</span>
+      <p class="questao-enunciado">Analise os períodos:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. A menina ri.<br>
+        II. Quero comer pizza e tomar suco.<br>
+        III. Vou estudar amanhã.<br>
+        IV. Choveu, mas eu saí mesmo assim.
+      </p>
+      <p class="questao-enunciado">São períodos SIMPLES apenas:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q12" value="a"><label>a) Apenas I</label></div>
+        <div class="alternativa"><input type="radio" name="q12" value="b"><label>b) I e II</label></div>
+        <div class="alternativa"><input type="radio" name="q12" value="c"><label>c) I e III</label></div>
+        <div class="alternativa"><input type="radio" name="q12" value="d"><label>d) II e III</label></div>
+        <div class="alternativa"><input type="radio" name="q12" value="e"><label>e) Todos são compostos</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: C.</strong> I tem 1 verbo (ri) → simples. II tem 2 verbos (quero, comer) e "tomar" → composto. III: "vou estudar" é locução verbal (= estudarei) → 1 verbo → simples. IV tem 2 verbos (choveu, saí) → composto.</div>
+    </div>
+
+    <!-- ========== Q13 — MC ========== -->
+    <div class="questao" data-questao="13" data-tipo="me" data-correta="d">
+      <span class="questao-numero">Questão 13</span>
+      <p class="questao-enunciado">Qual frase abaixo é AMBÍGUA?</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q13" value="a"><label>a) A professora explicou a matéria com muita paciência.</label></div>
+        <div class="alternativa"><input type="radio" name="q13" value="b"><label>b) Os alunos terminaram a prova rapidamente.</label></div>
+        <div class="alternativa"><input type="radio" name="q13" value="c"><label>c) Hoje vai chover bastante.</label></div>
+        <div class="alternativa"><input type="radio" name="q13" value="d"><label>d) Joana viu o ladrão no carro.</label></div>
+        <div class="alternativa"><input type="radio" name="q13" value="e"><label>e) Meu irmão estuda Libras na escola.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: D.</strong> "Joana viu o ladrão no carro" pode significar: (1) Joana, dentro do carro, viu o ladrão; (2) Joana viu o ladrão que estava dentro do carro. Mais de uma leitura = ambígua.</div>
+    </div>
+
+    <!-- ========== Q14 — Somatório ========== -->
+    <div class="questao" data-questao="14" data-tipo="soma">
+      <span class="questao-numero">Questão 14</span>
+      <p class="questao-enunciado">Sobre frases verbais e nominais, é correto afirmar:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">"Bom dia!" é uma frase nominal.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="F">
+          <div class="valor">02</div>
+          <div class="texto-item">Toda frase precisa ter pelo menos um verbo para ser considerada frase.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="V">
+          <div class="valor">04</div>
+          <div class="texto-item">"Choveu muito ontem." é uma frase verbal, em período simples.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="V">
+          <div class="valor">08</div>
+          <div class="texto-item">"Cuidado também é estar junto." é um período composto, porque possui dois verbos.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="F">
+          <div class="valor">16</div>
+          <div class="texto-item">Uma frase verbal nunca pode ser um período simples.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q14">00</span></div>
+      <div class="explicacao"><strong>Resposta: 13 (01+04+08).</strong> Item 02 falso: frase precisa ter SENTIDO, não obrigatoriamente verbo (frases nominais existem). Item 16 falso: toda frase verbal É um período, e pode ser simples (1 verbo) ou composto (mais de 1).</div>
+    </div>
+
+    <!-- ========== Q15 — MC ========== -->
+    <div class="questao" data-questao="15" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 15</span>
+      <p class="questao-enunciado">A frase <span class="grifo">"O cadeirante teve dificuldade para entrar no shopping. O shopping não tinha rampa"</span> apresenta dois períodos. Como ficariam juntos em um período composto?</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q15" value="a"><label>a) "O cadeirante shopping rampa dificuldade."</label></div>
+        <div class="alternativa"><input type="radio" name="q15" value="b"><label>b) "O cadeirante teve dificuldade para entrar no shopping, que não tinha rampa."</label></div>
+        <div class="alternativa"><input type="radio" name="q15" value="c"><label>c) "O cadeirante shopping. Sem rampa."</label></div>
+        <div class="alternativa"><input type="radio" name="q15" value="d"><label>d) "Cadeirante. Dificuldade. Shopping. Rampa."</label></div>
+        <div class="alternativa"><input type="radio" name="q15" value="e"><label>e) Não dá para juntar em um período composto.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> Usando o pronome "que" (em referência ao shopping), as duas frases viram um único período composto, com dois verbos (teve, tinha) e duas orações.</div>
+    </div>
+
+    <!-- ========== Q16 — V/F ========== -->
+    <div class="questao" data-questao="16" data-tipo="vf">
+      <span class="questao-numero">Questão 16</span>
+      <p class="questao-enunciado">Sobre estrangeirismo, hibridismo e gíria, julgue:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">No estrangeirismo, uma palavra inteira é emprestada de outra língua.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="V">
+          <div class="texto-item">No hibridismo, uma palavra é formada com radicais de línguas diferentes.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="F">
+          <div class="texto-item">"Mouse" (do computador) é um exemplo de hibridismo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="V">
+          <div class="texto-item">As gírias podem começar em um grupo específico e depois se espalharem para o vocabulário comum.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, V, F, V.</strong> Item 3 falso: "mouse" vem inteira do inglês, sem mistura de línguas → estrangeirismo, não hibridismo.</div>
+    </div>
+
+    <!-- ========== Q17 — Numeral Romano ========== -->
+    <div class="questao" data-questao="17" data-tipo="me" data-correta="e">
+      <span class="questao-numero">Questão 17</span>
+      <p class="questao-enunciado">Considere as formas reduzidas:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. foto (de fotografia)<br>
+        II. moto (de motocicleta)<br>
+        III. refri (de refrigerante)<br>
+        IV. cine (de cinematógrafo)
+      </p>
+      <p class="questao-enunciado">Sobre o processo de formação dessas palavras:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q17" value="a"><label>a) Apenas I é abreviação.</label></div>
+        <div class="alternativa"><input type="radio" name="q17" value="b"><label>b) Apenas II e III são abreviações.</label></div>
+        <div class="alternativa"><input type="radio" name="q17" value="c"><label>c) Todas são siglas.</label></div>
+        <div class="alternativa"><input type="radio" name="q17" value="d"><label>d) Nenhuma é abreviação.</label></div>
+        <div class="alternativa"><input type="radio" name="q17" value="e"><label>e) Todas as quatro (I, II, III e IV) são abreviações.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: E.</strong> Todas são abreviações (reduções) de palavras primitivas — cada uma encurta uma única palavra original.</div>
+    </div>
+
+    <!-- ========== Q18 — MC ========== -->
+    <div class="questao" data-questao="18" data-tipo="me" data-correta="c">
+      <span class="questao-numero">Questão 18</span>
+      <p class="questao-enunciado">Qual é o plural correto de <span class="grifo">"abaixo-assinado"</span>?</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q18" value="a"><label>a) abaixos-assinados</label></div>
+        <div class="alternativa"><input type="radio" name="q18" value="b"><label>b) abaixos-assinado</label></div>
+        <div class="alternativa"><input type="radio" name="q18" value="c"><label>c) abaixo-assinados</label></div>
+        <div class="alternativa"><input type="radio" name="q18" value="d"><label>d) abaixo-assinado (não muda)</label></div>
+        <div class="alternativa"><input type="radio" name="q18" value="e"><label>e) abaixoassinados</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: C.</strong> "Abaixo" é advérbio. Advérbios NÃO se pluralizam em compostos. Só "assinado" vai ao plural → abaixo-assinados.</div>
+    </div>
+
+    <!-- ========== Q19 — Somatório ========== -->
+    <div class="questao" data-questao="19" data-tipo="soma">
+      <span class="questao-numero">Questão 19</span>
+      <p class="questao-enunciado">Sobre composição por justaposição e aglutinação, é correto:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">"Passatempo" é formada por justaposição (passa + tempo, sem perdas).</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="V">
+          <div class="valor">02</div>
+          <div class="texto-item">"Boquiaberto" é formada por aglutinação (boca + aberta, com perda do "a" de boca).</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="F">
+          <div class="valor">04</div>
+          <div class="texto-item">"Beija-flor" é formada por aglutinação.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="V">
+          <div class="valor">08</div>
+          <div class="texto-item">"Embora" é uma aglutinação de "em + boa + hora".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="F">
+          <div class="valor">16</div>
+          <div class="texto-item">Em "segunda-feira", as palavras "segunda" e "feira" perdem letras na junção.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q19">00</span></div>
+      <div class="explicacao"><strong>Resposta: 11 (01+02+08).</strong> Item 04 falso: "beija-flor" é justaposição (as duas palavras inteiras, com hífen). Item 16 falso: "segunda-feira" é justaposição — as duas palavras estão inteiras.</div>
+    </div>
+
+    <!-- ========== Q20 — V/F ========== -->
+    <div class="questao" data-questao="20" data-tipo="vf">
+      <span class="questao-numero">Questão 20</span>
+      <p class="questao-enunciado">Sobre a locução verbal e o período, julgue:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">"Vai estudar" pode ser trocado por "estudará", então é uma locução verbal.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="V">
+          <div class="texto-item">"Ela vai cantar amanhã" é um período simples, mesmo tendo duas formas verbais.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="F">
+          <div class="texto-item">Toda vez que aparecem dois verbos juntos na frase, o período é composto.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="V">
+          <div class="texto-item">"Estão lutando" é uma locução verbal que equivale a "lutam".</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, V, F, V.</strong> Item 3 é a pegadinha! Se os dois verbos formam locução verbal (= 1 só verbo), o período continua simples.</div>
+    </div>
+
+    <!-- ========== Q21 — MC ========== -->
+    <div class="questao" data-questao="21" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 21</span>
+      <p class="questao-enunciado">A palavra <span class="grifo">"olhômetro"</span> usada em uma tira humorística sobre cozinhar "no olho" é exemplo de:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q21" value="a"><label>a) Estrangeirismo</label></div>
+        <div class="alternativa"><input type="radio" name="q21" value="b"><label>b) Neologismo</label></div>
+        <div class="alternativa"><input type="radio" name="q21" value="c"><label>c) Sigla</label></div>
+        <div class="alternativa"><input type="radio" name="q21" value="d"><label>d) Onomatopeia</label></div>
+        <div class="alternativa"><input type="radio" name="q21" value="e"><label>e) Gíria de pescador</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> "Olhômetro" é uma palavra inventada (não existe no dicionário) com sentido criativo: medir "no olho". Palavras inventadas assim são neologismos.</div>
+    </div>
+
+    <!-- ========== Q22 — Numeral romano ========== -->
+    <div class="questao" data-questao="22" data-tipo="me" data-correta="a">
+      <span class="questao-numero">Questão 22</span>
+      <p class="questao-enunciado">Considere as palavras e suas formações:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. couve-flor — composição por justaposição<br>
+        II. planalto — composição por aglutinação<br>
+        III. aguardente — composição por aglutinação<br>
+        IV. pé-de-cabra — composição por justaposição
+      </p>
+      <p class="questao-enunciado">As correspondências corretas estão em:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q22" value="a"><label>a) Todas estão corretas (I, II, III e IV)</label></div>
+        <div class="alternativa"><input type="radio" name="q22" value="b"><label>b) Apenas I e II estão corretas</label></div>
+        <div class="alternativa"><input type="radio" name="q22" value="c"><label>c) Apenas III e IV estão corretas</label></div>
+        <div class="alternativa"><input type="radio" name="q22" value="d"><label>d) Apenas I está correta</label></div>
+        <div class="alternativa"><input type="radio" name="q22" value="e"><label>e) Nenhuma está correta</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: A.</strong> Couve-flor (sem perdas, com hífen) = justaposição. Planalto (perdeu "o" de plano) = aglutinação. Aguardente (perdeu "a" de água) = aglutinação. Pé-de-cabra (sem perdas, com hífen) = justaposição. Todas corretas!</div>
+    </div>
+
+    <!-- ========== Q23 — MC ========== -->
+    <div class="questao" data-questao="23" data-tipo="me" data-correta="d">
+      <span class="questao-numero">Questão 23</span>
+      <p class="questao-enunciado">Em <span class="grifo">"Maria comprou uma camiseta verde-clara e uma camisa verde-musgo"</span>, sobre os adjetivos compostos:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q23" value="a"><label>a) Ambos pluralizam normalmente.</label></div>
+        <div class="alternativa"><input type="radio" name="q23" value="b"><label>b) Nenhum dos dois pluraliza.</label></div>
+        <div class="alternativa"><input type="radio" name="q23" value="c"><label>c) Apenas "verde-musgo" pluraliza no plural.</label></div>
+        <div class="alternativa"><input type="radio" name="q23" value="d"><label>d) "Verde-clara" pluraliza (verde-claras); "verde-musgo" não pluraliza (verde-musgo).</label></div>
+        <div class="alternativa"><input type="radio" name="q23" value="e"><label>e) Os dois pluralizam só no primeiro elemento.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: D.</strong> Em "verde-clara" os dois elementos são adjetivos — pluraliza só o último (verde-claras). Em "verde-musgo", o segundo elemento é SUBSTANTIVO (musgo) — fica invariável.</div>
+    </div>
+
+    <!-- ========== Q24 — Somatório ========== -->
+    <div class="questao" data-questao="24" data-tipo="soma">
+      <span class="questao-numero">Questão 24</span>
+      <p class="questao-enunciado">Sobre os sinais de pontuação que encerram frases:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">O ponto-final encerra frases em que se declara algo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="V">
+          <div class="valor">02</div>
+          <div class="texto-item">O ponto de exclamação pode encerrar frases que expressam sentimento ou ordem.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="F">
+          <div class="valor">04</div>
+          <div class="texto-item">A vírgula é um sinal que encerra frases.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="V">
+          <div class="valor">08</div>
+          <div class="texto-item">As reticências indicam ideia inacabada ou que pressupõe continuidade.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="V">
+          <div class="valor">16</div>
+          <div class="texto-item">O ponto de interrogação encerra frases que expressam uma pergunta.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q24">00</span></div>
+      <div class="explicacao"><strong>Resposta: 27 (01+02+08+16).</strong> Item 04 falso: a vírgula NÃO encerra frase, ela só separa elementos DENTRO da frase. Os sinais que encerram são: ponto-final, exclamação, interrogação e reticências.</div>
+    </div>
+
+    <!-- ========== Q25 — MC ========== -->
+    <div class="questao" data-questao="25" data-tipo="me" data-correta="a">
+      <span class="questao-numero">Questão 25</span>
+      <p class="questao-enunciado">A frase <span class="grifo">"O médico chamou o paciente para a sua consulta"</span> apresenta ambiguidade. Por quê?</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q25" value="a"><label>a) Porque "sua" pode se referir à consulta do médico OU à consulta do paciente.</label></div>
+        <div class="alternativa"><input type="radio" name="q25" value="b"><label>b) Porque "chamou" é uma onomatopeia.</label></div>
+        <div class="alternativa"><input type="radio" name="q25" value="c"><label>c) Porque "consulta" é uma sigla.</label></div>
+        <div class="alternativa"><input type="radio" name="q25" value="d"><label>d) Porque "médico" e "paciente" são estrangeirismos.</label></div>
+        <div class="alternativa"><input type="radio" name="q25" value="e"><label>e) Não há ambiguidade na frase.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: A.</strong> O pronome possessivo "sua" não tem referente único: pode ser do médico (a consulta dele) ou do paciente (a consulta dele). Pronomes mal referenciados causam ambiguidade.</div>
+    </div>
+
+    <!-- ========== Q26 — V/F ========== -->
+    <div class="questao" data-questao="26" data-tipo="vf">
+      <span class="questao-numero">Questão 26</span>
+      <p class="questao-enunciado">Julgue os itens a respeito de palavras compostas:</p>
+      <div class="itens-bloco">
+        <div class="item-vf" data-item="1" data-correta="V">
+          <div class="texto-item">A composição une dois ou mais radicais. A derivação acrescenta afixos a um único radical.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="2" data-correta="F">
+          <div class="texto-item">"Desfazer" é uma palavra formada por composição.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="3" data-correta="V">
+          <div class="texto-item">"Pontapé" (ponta + pé) é uma palavra formada por composição por justaposição.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-vf" data-item="4" data-correta="F">
+          <div class="texto-item">"Anoitecer" é uma composição por aglutinação.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="explicacao"><strong>Resposta: V, F, V, F.</strong> Item 2 falso: "desfazer" tem prefixo "des-" + radical "fazer" → derivação prefixal. Item 4 falso: "anoitecer" é parassíntese (a- + noite + -ecer, prefixo e sufixo ao mesmo tempo), tipo especial de derivação, não composição.</div>
+    </div>
+
+    <!-- ========== Q27 — MC ========== -->
+    <div class="questao" data-questao="27" data-tipo="me" data-correta="c">
+      <span class="questao-numero">Questão 27</span>
+      <p class="questao-enunciado">Em <span class="grifo">"Eu não sei dizer o nome dele"</span>, o período é classificado como:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q27" value="a"><label>a) Simples, porque "sei dizer" é uma locução verbal.</label></div>
+        <div class="alternativa"><input type="radio" name="q27" value="b"><label>b) Frase nominal, porque "saber" não é verbo.</label></div>
+        <div class="alternativa"><input type="radio" name="q27" value="c"><label>c) Composto, porque "sei" e "dizer" são dois verbos independentes (não formam locução verbal).</label></div>
+        <div class="alternativa"><input type="radio" name="q27" value="d"><label>d) Não é frase.</label></div>
+        <div class="alternativa"><input type="radio" name="q27" value="e"><label>e) Composto, porque tem três verbos.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: C.</strong> "Sei dizer" não funciona como UM verbo só (não dá para trocar por um único verbo equivalente). Os dois verbos são independentes — 2 orações, período composto. Pegadinha do livro!</div>
+    </div>
+
+    <!-- ========== Q28 — Numeral Romano ========== -->
+    <div class="questao" data-questao="28" data-tipo="me" data-correta="c">
+      <span class="questao-numero">Questão 28</span>
+      <p class="questao-enunciado">Analise as palavras destacadas:</p>
+      <p style="background:#f8f5ee; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
+        I. Meu avô apareceu na <strong>televisão</strong>!<br>
+        II. Avós de <strong>jeans</strong> são modernas.<br>
+        III. <strong>Avodeidade</strong>: a hora boa de visitar a vó.<br>
+        IV. Vamos ao <strong>shopping</strong>.
+      </p>
+      <p class="questao-enunciado">Os processos de formação são, respectivamente:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q28" value="a"><label>a) Estrangeirismo, hibridismo, sigla, abreviação</label></div>
+        <div class="alternativa"><input type="radio" name="q28" value="b"><label>b) Hibridismo, sigla, estrangeirismo, neologismo</label></div>
+        <div class="alternativa"><input type="radio" name="q28" value="c"><label>c) Hibridismo, estrangeirismo, neologismo, estrangeirismo</label></div>
+        <div class="alternativa"><input type="radio" name="q28" value="d"><label>d) Sigla, hibridismo, neologismo, gíria</label></div>
+        <div class="alternativa"><input type="radio" name="q28" value="e"><label>e) Onomatopeia, estrangeirismo, hibridismo, sigla</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: C.</strong> I) televisão (grego + latim) = hibridismo; II) jeans (do inglês) = estrangeirismo; III) avodeidade (palavra inventada) = neologismo; IV) shopping (do inglês) = estrangeirismo.</div>
+    </div>
+
+    <!-- ========== Q29 — Somatório ========== -->
+    <div class="questao" data-questao="29" data-tipo="soma">
+      <span class="questao-numero">Questão 29</span>
+      <p class="questao-enunciado">Sobre ambiguidade, frases e períodos, é correto:</p>
+      <div class="itens-bloco">
+        <div class="item-soma" data-valor="01" data-correta="V">
+          <div class="valor">01</div>
+          <div class="texto-item">A ambiguidade pode ser causada por uso impreciso de pronomes.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="02" data-correta="V">
+          <div class="valor">02</div>
+          <div class="texto-item">A ambiguidade pode ser causada por advérbios mal posicionados.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="04" data-correta="V">
+          <div class="valor">04</div>
+          <div class="texto-item">Em textos publicitários ou poéticos, a ambiguidade pode ser usada como recurso expressivo.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="08" data-correta="F">
+          <div class="valor">08</div>
+          <div class="texto-item">"Mitos na contratação de pessoas com deficiência" é um período composto.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+        <div class="item-soma" data-valor="16" data-correta="V">
+          <div class="valor">16</div>
+          <div class="texto-item">A frase "Os alunos estudam Libras na escola" é um período simples.</div>
+          <div class="selecao"><button data-valor="V">V</button><button data-valor="F">F</button></div>
+        </div>
+      </div>
+      <div class="total-soma">Soma das corretas: <span class="num" id="soma-q29">00</span></div>
+      <div class="explicacao"><strong>Resposta: 23 (01+02+04+16).</strong> Item 08 falso: "Mitos na contratação de pessoas com deficiência" NÃO tem verbo, então é frase NOMINAL, não período composto.</div>
+    </div>
+
+    <!-- ========== Q30 — MC ========== -->
+    <div class="questao" data-questao="30" data-tipo="me" data-correta="b">
+      <span class="questao-numero">Questão 30</span>
+      <p class="questao-enunciado">A frase <span class="grifo">"Crianças que comem frutas frequentemente são mais saudáveis"</span> apresenta ambiguidade sintática causada por:</p>
+      <div class="alternativas">
+        <div class="alternativa"><input type="radio" name="q30" value="a"><label>a) Pronome sem dono claro</label></div>
+        <div class="alternativa"><input type="radio" name="q30" value="b"><label>b) Advérbio mal posicionado ("frequentemente" pode se referir a "comem" ou a "são saudáveis")</label></div>
+        <div class="alternativa"><input type="radio" name="q30" value="c"><label>c) Onomatopeia</label></div>
+        <div class="alternativa"><input type="radio" name="q30" value="d"><label>d) Hibridismo</label></div>
+        <div class="alternativa"><input type="radio" name="q30" value="e"><label>e) Não há ambiguidade na frase.</label></div>
+      </div>
+      <div class="explicacao"><strong>Resposta: B.</strong> O advérbio "frequentemente" pode se referir a "comem frutas frequentemente" (com que frequência comem) OU a "são saudáveis frequentemente" (com que frequência são saudáveis). Posição do advérbio gera ambiguidade.</div>
+    </div>
+
+  </div>
+
+  <div class="botao-enviar-wrapper">
+    <button class="botao-enviar" id="botao-enviar" disabled onclick="enviarSimulado()">📤 Enviar Simulado</button>
+  </div>
+
+  <div class="resultado" id="resultado">
+    <h2>🎯 Resultado do Simulado</h2>
+    <div class="placar"><span id="acertos">0</span> / 30</div>
+    <p id="mensagem-resultado"></p>
+    <p style="margin-top:14px; opacity:0.9;">Role para baixo para ver as explicações de cada questão. 📚</p>
+  </div>
+
+  <footer class="rodape">
+    📝 Bom trabalho, jovem aprendiz! Releia as explicações com calma. 🌳
+  </footer>
+</div>
+
+<script>
+  const CHAVE = 'simulado_portugues_v1';
+  const CODIGO_LIBERACAO = 'SIM-PT-X9';
+  const TOTAL = 30;
+  let enviado = false;
+
+  function obterEstado() {
+    try {
+      const d = localStorage.getItem(CHAVE);
+      if (!d) return { respostas:{}, enviado:false, gabaritoLiberado:false, data:null };
+      return JSON.parse(d);
+    } catch(e) { return { respostas:{}, enviado:false, gabaritoLiberado:false, data:null }; }
+  }
+
+  function salvar(estado) {
+    estado.data = new Date().toISOString();
+    localStorage.setItem(CHAVE, JSON.stringify(estado));
+    atualizarInfoSalvamento(estado.data);
+  }
+
+  function atualizarInfoSalvamento(dataISO) {
+    const info = document.getElementById('info-salvamento');
+    if (dataISO) {
+      const d = new Date(dataISO);
+      info.innerHTML = '💾 Último salvamento: <strong>' + d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '</strong>';
+    } else {
+      info.innerHTML = '💾 Nenhum progresso salvo. Boa sorte! 📝';
+    }
+  }
+
+  // Checa se a questão está completa (todos os itens respondidos)
+  function questaoCompleta(qElement) {
+    const tipo = qElement.dataset.tipo;
+    if (tipo === 'me') {
+      return !!qElement.querySelector('input[type="radio"]:checked');
+    }
+    if (tipo === 'vf') {
+      const itens = qElement.querySelectorAll('.item-vf');
+      for (const it of itens) {
+        if (!it.dataset.escolha) return false;
+      }
+      return true;
+    }
+    if (tipo === 'soma') {
+      const itens = qElement.querySelectorAll('.item-soma');
+      for (const it of itens) {
+        if (!it.dataset.escolha) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function atualizarBarra() {
+    let respondidas = 0;
+    document.querySelectorAll('.questao').forEach(q => {
+      if (questaoCompleta(q)) {
+        respondidas++;
+        q.classList.add('respondida');
+      } else {
+        q.classList.remove('respondida');
+      }
+    });
+    document.getElementById('contador-resp').textContent = respondidas;
+    document.getElementById('barra-resp').style.width = ((respondidas/TOTAL)*100) + '%';
+    document.getElementById('botao-enviar').disabled = (respondidas < TOTAL);
+  }
+
+  function atualizarSomaQuestao(qElement) {
+    let soma = 0;
+    qElement.querySelectorAll('.item-soma').forEach(item => {
+      if (item.dataset.escolha === 'V') {
+        soma += parseInt(item.dataset.valor);
+      }
+    });
+    const num = qElement.dataset.questao;
+    const somaEl = document.getElementById('soma-q' + num);
+    if (somaEl) somaEl.textContent = soma.toString().padStart(2, '0');
+  }
+
+  // Múltipla escolha
+  document.querySelectorAll('.questao[data-tipo="me"] input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (enviado) return;
+      const questao = radio.closest('.questao');
+      questao.querySelectorAll('.alternativa').forEach(a => a.classList.remove('selecionada'));
+      radio.closest('.alternativa').classList.add('selecionada');
+      const estado = obterEstado();
+      estado.respostas['q'+questao.dataset.questao] = { tipo:'me', valor: radio.value };
+      salvar(estado);
+      atualizarBarra();
+    });
+  });
+
+  // V/F
+  document.querySelectorAll('.questao[data-tipo="vf"] .item-vf .selecao button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (enviado) return;
+      const item = btn.closest('.item-vf');
+      const valor = btn.dataset.valor;
+      // Limpa botões deste item
+      item.querySelectorAll('.selecao button').forEach(b => {
+        b.classList.remove('escolhido-v', 'escolhido-f');
+      });
+      if (valor === 'V') btn.classList.add('escolhido-v');
+      else btn.classList.add('escolhido-f');
+      item.dataset.escolha = valor;
+      // Salva
+      const questao = btn.closest('.questao');
+      const estado = obterEstado();
+      const chave = 'q'+questao.dataset.questao;
+      if (!estado.respostas[chave]) estado.respostas[chave] = { tipo:'vf', itens:{} };
+      estado.respostas[chave].itens[item.dataset.item] = valor;
+      salvar(estado);
+      atualizarBarra();
+    });
+  });
+
+  // Somatório
+  document.querySelectorAll('.questao[data-tipo="soma"] .item-soma .selecao button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (enviado) return;
+      const item = btn.closest('.item-soma');
+      const valor = btn.dataset.valor;
+      item.querySelectorAll('.selecao button').forEach(b => {
+        b.classList.remove('escolhido-v', 'escolhido-f');
+      });
+      if (valor === 'V') btn.classList.add('escolhido-v');
+      else btn.classList.add('escolhido-f');
+      item.dataset.escolha = valor;
+      // Atualiza soma
+      const questao = btn.closest('.questao');
+      atualizarSomaQuestao(questao);
+      // Salva
+      const estado = obterEstado();
+      const chave = 'q'+questao.dataset.questao;
+      if (!estado.respostas[chave]) estado.respostas[chave] = { tipo:'soma', itens:{} };
+      estado.respostas[chave].itens[item.dataset.valor] = valor;
+      salvar(estado);
+      atualizarBarra();
+    });
+  });
+
+  function enviarSimulado() {
+    if (enviado) return;
+    enviado = true;
+    document.body.classList.add('enviado');
+    // Múltipla escolha — marca certas/erradas
+    document.querySelectorAll('.questao[data-tipo="me"]').forEach(q => {
+      const correta = q.dataset.correta;
+      const num = q.dataset.questao;
+      const selecionada = q.querySelector('input[type="radio"]:checked');
+      q.querySelectorAll('.alternativa').forEach(alt => {
+        const val = alt.querySelector('input').value;
+        if (val === correta) alt.classList.add('correta');
+        if (selecionada && val === selecionada.value && val !== correta) alt.classList.add('errada');
+      });
+    });
+    // V/F — marca acertos e erros nos itens
+    document.querySelectorAll('.questao[data-tipo="vf"]').forEach(q => {
+      q.querySelectorAll('.item-vf').forEach(item => {
+        const escolha = item.dataset.escolha;
+        const correta = item.dataset.correta;
+        if (escolha === correta) item.classList.add('acerto');
+        else item.classList.add('erro');
+        // Adiciona marcador da resposta correta
+        const marcador = document.createElement('span');
+        marcador.className = 'marcador-correto';
+        marcador.textContent = 'Correto: ' + correta;
+        item.querySelector('.texto-item').appendChild(marcador);
+      });
+    });
+    // Somatório — mesma lógica nos itens
+    document.querySelectorAll('.questao[data-tipo="soma"]').forEach(q => {
+      q.querySelectorAll('.item-soma').forEach(item => {
+        const escolha = item.dataset.escolha;
+        const correta = item.dataset.correta;
+        if (escolha === correta) item.classList.add('acerto');
+        else item.classList.add('erro');
+        const marcador = document.createElement('span');
+        marcador.className = 'marcador-correto';
+        marcador.textContent = 'Correto: ' + correta;
+        item.querySelector('.texto-item').appendChild(marcador);
+      });
+    });
+    const estado = obterEstado();
+    estado.enviado = true;
+    salvar(estado);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function calcularAcertos() {
+    let acertos = 0;
+    document.querySelectorAll('.questao').forEach(q => {
+      const tipo = q.dataset.tipo;
+      if (tipo === 'me') {
+        const correta = q.dataset.correta;
+        const sel = q.querySelector('input[type="radio"]:checked');
+        if (sel && sel.value === correta) acertos++;
+      } else if (tipo === 'vf' || tipo === 'soma') {
+        // Acerta se TODOS os itens estiverem corretos
+        let todasCorretas = true;
+        const seletor = tipo === 'vf' ? '.item-vf' : '.item-soma';
+        q.querySelectorAll(seletor).forEach(item => {
+          if (item.dataset.escolha !== item.dataset.correta) todasCorretas = false;
+        });
+        if (todasCorretas) acertos++;
+      }
+    });
+    return acertos;
+  }
+
+  function liberarGabarito() {
+    const input = document.getElementById('input-codigo').value.trim().toUpperCase();
+    if (input === CODIGO_LIBERACAO) {
+      document.body.classList.add('gabarito-liberado');
+      const estado = obterEstado();
+      estado.gabaritoLiberado = true;
+      salvar(estado);
+      const acertos = calcularAcertos();
+      document.getElementById('acertos').textContent = acertos;
+      const pct = (acertos/TOTAL)*100;
+      let msg = '';
+      if (pct === 100) msg = '🌟 Perfeito! Você é um jardineiro mestre das palavras!';
+      else if (pct >= 80) msg = '🌳 Excelente! Está bem preparada para a prova.';
+      else if (pct >= 60) msg = '🌿 Bom! Releia as questões erradas e o Resumo.';
+      else if (pct >= 40) msg = '🌱 Atenção: volte ao Resumo e à Leitura Guiada.';
+      else msg = '🌰 Não desanime! Estude de novo o Resumo e tente outra vez.';
+      document.getElementById('mensagem-resultado').textContent = msg;
+    } else {
+      document.getElementById('erro-codigo').style.display = 'block';
+      setTimeout(() => document.getElementById('erro-codigo').style.display = 'none', 3000);
+    }
+  }
+
+  function exportarProgresso() {
+    const estado = obterEstado();
+    const blob = new Blob([JSON.stringify(estado,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'simulado_portugues_progresso.json'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarProgresso(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = (e) => {
+      try {
+        const estado = JSON.parse(e.target.result);
+        localStorage.setItem(CHAVE, JSON.stringify(estado));
+        location.reload();
+      } catch(err) { alert('Arquivo inválido.'); }
+    };
+    leitor.readAsText(arquivo);
+  }
+
+  function zerarTudo() {
+    if (confirm('Tem certeza? Vai apagar todas as respostas.')) {
+      localStorage.removeItem(CHAVE);
+      location.reload();
+    }
+  }
+
+  function restaurar() {
+    const estado = obterEstado();
+    // Restaurar respostas
+    Object.keys(estado.respostas || {}).forEach(chave => {
+      const resp = estado.respostas[chave];
+      const numQ = chave.replace('q','');
+      const questao = document.querySelector('.questao[data-questao="'+numQ+'"]');
+      if (!questao) return;
+      if (resp.tipo === 'me') {
+        const radio = questao.querySelector('input[type="radio"][value="'+resp.valor+'"]');
+        if (radio) {
+          radio.checked = true;
+          radio.closest('.alternativa').classList.add('selecionada');
+        }
+      } else if (resp.tipo === 'vf' && resp.itens) {
+        Object.keys(resp.itens).forEach(numItem => {
+          const item = questao.querySelector('.item-vf[data-item="'+numItem+'"]');
+          if (!item) return;
+          const valor = resp.itens[numItem];
+          const btn = item.querySelector('.selecao button[data-valor="'+valor+'"]');
+          if (btn) {
+            if (valor === 'V') btn.classList.add('escolhido-v');
+            else btn.classList.add('escolhido-f');
+            item.dataset.escolha = valor;
+          }
+        });
+      } else if (resp.tipo === 'soma' && resp.itens) {
+        Object.keys(resp.itens).forEach(numValor => {
+          const item = questao.querySelector('.item-soma[data-valor="'+numValor+'"]');
+          if (!item) return;
+          const valor = resp.itens[numValor];
+          const btn = item.querySelector('.selecao button[data-valor="'+valor+'"]');
+          if (btn) {
+            if (valor === 'V') btn.classList.add('escolhido-v');
+            else btn.classList.add('escolhido-f');
+            item.dataset.escolha = valor;
+          }
+        });
+        atualizarSomaQuestao(questao);
+      }
+    });
+    atualizarBarra();
+    if (estado.enviado) {
+      enviado = true;
+      document.body.classList.add('enviado');
+      // Reaplica marcações
+      document.querySelectorAll('.questao[data-tipo="me"]').forEach(q => {
+        const correta = q.dataset.correta;
+        const sel = q.querySelector('input[type="radio"]:checked');
+        q.querySelectorAll('.alternativa').forEach(alt => {
+          const val = alt.querySelector('input').value;
+          if (val === correta) alt.classList.add('correta');
+          if (sel && val === sel.value && val !== correta) alt.classList.add('errada');
+        });
+      });
+      document.querySelectorAll('.questao[data-tipo="vf"]').forEach(q => {
+        q.querySelectorAll('.item-vf').forEach(item => {
+          const escolha = item.dataset.escolha;
+          const correta = item.dataset.correta;
+          if (escolha === correta) item.classList.add('acerto');
+          else item.classList.add('erro');
+          const marcador = document.createElement('span');
+          marcador.className = 'marcador-correto';
+          marcador.textContent = 'Correto: ' + correta;
+          item.querySelector('.texto-item').appendChild(marcador);
+        });
+      });
+      document.querySelectorAll('.questao[data-tipo="soma"]').forEach(q => {
+        q.querySelectorAll('.item-soma').forEach(item => {
+          const escolha = item.dataset.escolha;
+          const correta = item.dataset.correta;
+          if (escolha === correta) item.classList.add('acerto');
+          else item.classList.add('erro');
+          const marcador = document.createElement('span');
+          marcador.className = 'marcador-correto';
+          marcador.textContent = 'Correto: ' + correta;
+          item.querySelector('.texto-item').appendChild(marcador);
+        });
+      });
+    }
+    if (estado.gabaritoLiberado) {
+      document.body.classList.add('gabarito-liberado');
+      const acertos = calcularAcertos();
+      document.getElementById('acertos').textContent = acertos;
+    }
+    atualizarInfoSalvamento(estado.data);
+  }
+
+  document.addEventListener('DOMContentLoaded', restaurar);
+</script>
+
+</body>
+</html>

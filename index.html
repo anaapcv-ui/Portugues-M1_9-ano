@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 Kit de Estudo — Português 9º ano</title>
+<style>
+  :root {
+    --principal: #4a7c3a;
+    --principal-escuro: #2d5a1f;
+    --principal-claro: #8bc275;
+    --secundaria: #c5664a;
+    --secundaria-claro: #e89478;
+    --creme: #fdf6e8;
+    --creme-escuro: #f0e4cc;
+    --marrom: #6b4226;
+    --amarelo: #fff4a3;
+    --azul-info: #3a7ca5;
+    --vermelho: #d63b2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(180deg, #f5ead0 0%, var(--creme) 100%);
+    color: var(--marrom);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* Header */
+  header.topo {
+    background: linear-gradient(135deg, var(--principal), var(--principal-escuro));
+    color: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(45,90,31,0.3);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.topo::before {
+    content: "📚";
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 3em;
+    opacity: 0.2;
+  }
+  header.topo::after {
+    content: "🌳";
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 3em;
+    opacity: 0.2;
+  }
+  .badge-materia {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    margin-bottom: 12px;
+    backdrop-filter: blur(5px);
+  }
+  header.topo h1 {
+    font-size: 2.4em;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+  header.topo .subtitulo { font-size: 1.1em; opacity: 0.95; }
+
+  /* Seção */
+  .secao {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+  .secao h2 {
+    color: var(--principal-escuro);
+    font-size: 1.5em;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--creme-escuro);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .secao h2 .emoji { font-size: 1.2em; }
+
+  /* Cards dos materiais */
+  .materiais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .card-material {
+    background: linear-gradient(135deg, #ffffff, var(--creme));
+    border: 2px solid var(--creme-escuro);
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card-material:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(45,90,31,0.18);
+    border-color: var(--principal);
+  }
+  .card-material .icone {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  .card-material .ordem {
+    display: inline-block;
+    background: var(--principal);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    align-self: flex-start;
+  }
+  .card-material h3 {
+    color: var(--principal-escuro);
+    font-size: 1.2em;
+    margin-bottom: 8px;
+  }
+  .card-material p {
+    font-size: 0.95em;
+    color: var(--marrom);
+    margin-bottom: 12px;
+    flex-grow: 1;
+  }
+  .card-material .acessar {
+    color: var(--secundaria);
+    font-weight: bold;
+    font-size: 0.95em;
+  }
+  .card-material .acessar::after {
+    content: " →";
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .card-material:hover .acessar::after { transform: translateX(4px); }
+
+  /* Cronograma */
+  .cronograma {
+    margin-top: 16px;
+  }
+  .passo {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--creme-escuro);
+  }
+  .passo:last-child { border-bottom: none; }
+  .passo .numero {
+    background: var(--principal);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    flex-shrink: 0;
+  }
+  .passo .conteudo {
+    flex: 1;
+  }
+  .passo .conteudo h4 {
+    color: var(--principal-escuro);
+    font-size: 1.1em;
+    margin-bottom: 4px;
+  }
+  .passo .conteudo p {
+    font-size: 0.98em;
+  }
+  .passo .tempo {
+    background: var(--amarelo);
+    color: #7a5c00;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-top: 5px;
+    display: inline-block;
+  }
+
+  /* Dica para a mãe */
+  .dica-mae {
+    background: linear-gradient(135deg, #fff8d8, #fef0b8);
+    border: 3px solid #d4a017;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+    position: relative;
+  }
+  .dica-mae h2 {
+    color: #7a5c00;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dica-mae p { color: #4a3800; margin-bottom: 10px; }
+  .dica-mae .codigos {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .dica-mae .codigos div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--creme-escuro);
+  }
+  .dica-mae .codigos div:last-child { border-bottom: none; }
+  .dica-mae .codigos .nome {
+    font-weight: bold;
+    color: var(--principal-escuro);
+  }
+  .dica-mae .codigos .codigo {
+    background: var(--principal);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  /* Conteúdo abordado */
+  .conteudo-lista {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .conteudo-item {
+    background: var(--creme);
+    border-radius: 10px;
+    padding: 14px 18px;
+    border-left: 4px solid var(--secundaria);
+  }
+  .conteudo-item h4 {
+    color: var(--secundaria);
+    font-size: 1.05em;
+    margin-bottom: 6px;
+  }
+  .conteudo-item ul {
+    margin-left: 18px;
+    font-size: 0.95em;
+  }
+  .conteudo-item li { margin-bottom: 4px; }
+
+  footer.rodape {
+    text-align: center;
+    color: var(--marrom);
+    padding: 30px 15px;
+    font-size: 0.95em;
+    border-top: 2px dashed var(--principal-claro);
+    margin-top: 30px;
+  }
+
+  @media (max-width: 600px) {
+    header.topo h1 { font-size: 1.7em; }
+    .secao { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topo">
+    <span class="badge-materia">📚 Língua Portuguesa | 9º ano</span>
+    <h1>🌳 Kit de Estudo — Caps. 7, 8 e 9</h1>
+    <p class="subtitulo">Jardim das Palavras: composição, formação de palavras e período</p>
+  </header>
+
+  <!-- ============ CARDS DOS MATERIAIS ============ -->
+  <div class="secao">
+    <h2><span class="emoji">📦</span> Materiais do Kit</h2>
+    <p>Tudo o que você precisa para estudar. Clique em cada card para abrir o material:</p>
+
+    <div class="materiais-grid">
+
+      <a href="portugues_resumo.html" class="card-material">
+        <div class="icone">📘</div>
+        <span class="ordem">1º — Estude</span>
+        <h3>Resumo Interativo</h3>
+        <p>Todas as regras dos 3 capítulos em 3 canteiros: composição, formação de palavras e período. Com flip cards, dicas e mini quizzes.</p>
+        <span class="acessar">Abrir Resumo</span>
+      </a>
+
+      <a href="portugues_leitura_guiada.html" class="card-material">
+        <div class="icone">📖</div>
+        <span class="ordem">2º — Aprofunde</span>
+        <h3>Leitura Guiada</h3>
+        <p>9 blocos progressivos que te ajudam a entender cada regra com calma. Tem perguntas para responder, respostas-modelo e autoavaliação.</p>
+        <span class="acessar">Abrir Leitura Guiada</span>
+      </a>
+
+      <a href="portugues_quiz.html" class="card-material">
+        <div class="icone">🎯</div>
+        <span class="ordem">3º — Treine</span>
+        <h3>Quiz</h3>
+        <p>15 questões de múltipla escolha para fixar o conteúdo. Tem código de liberação para o gabarito (peça pra mãe).</p>
+        <span class="acessar">Abrir Quiz</span>
+      </a>
+
+      <a href="portugues_simulado.html" class="card-material">
+        <div class="icone">📝</div>
+        <span class="ordem">4º — Teste-se</span>
+        <h3>Simulado</h3>
+        <p>30 questões em vários formatos (igualzinho à prova de verdade). Misturadas, embaralhadas e inéditas. Código de liberação no final.</p>
+        <span class="acessar">Abrir Simulado</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ CRONOGRAMA ============ -->
+  <div class="secao">
+    <h2><span class="emoji">📅</span> Ordem de Estudo (sugestão)</h2>
+    <p>Recomendo seguir esta ordem — cada material constrói em cima do anterior:</p>
+
+    <div class="cronograma">
+
+      <div class="passo">
+        <div class="numero">1</div>
+        <div class="conteudo">
+          <h4>📘 Comece pelo Resumo</h4>
+          <p>Passe pelos 3 canteiros do Jardim com calma. Vire os flip cards, leia as dicas e responda os mini quizzes. <strong>Não corra!</strong></p>
+          <span class="tempo">⏱️ 30 a 45 minutos</span>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="numero">2</div>
+        <div class="conteudo">
+          <h4>📖 Faça a Leitura Guiada</h4>
+          <p>São 9 blocos. Leia o trecho, responda as perguntas com suas palavras e confira a resposta-modelo. Marque "Acertei" ou "Preciso revisar" no final de cada bloco.</p>
+          <span class="tempo">⏱️ 60 a 90 minutos (pode dividir em 2 dias)</span>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="numero">3</div>
+        <div class="conteudo">
+          <h4>🔄 Volte aos blocos que marcou "Preciso revisar"</h4>
+          <p>Releia esses blocos no dia seguinte e teste-se novamente. Se ainda tiver dúvida, volte ao Resumo.</p>
+          <span class="tempo">⏱️ 20 a 30 minutos</span>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="numero">4</div>
+        <div class="conteudo">
+          <h4>🎯 Faça o Quiz</h4>
+          <p>15 questões para ver se está pegando bem. Responda TODAS antes de enviar (depois não dá mais para mudar). Peça o código pra mãe para liberar o gabarito.</p>
+          <span class="tempo">⏱️ 25 a 35 minutos</span>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="numero">5</div>
+        <div class="conteudo">
+          <h4>📝 Finalize com o Simulado</h4>
+          <p>30 questões em vários formatos diferentes — mais parecido com a prova de verdade. Tente fazer concentrada, sem consultar o resumo. Se errar, leia a explicação com calma.</p>
+          <span class="tempo">⏱️ 50 a 70 minutos</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ CONTEÚDO ABORDADO ============ -->
+  <div class="secao">
+    <h2><span class="emoji">📚</span> O que está nesse kit</h2>
+    <p>Os três capítulos do livro, organizados por tema:</p>
+
+    <div class="conteudo-lista">
+
+      <div class="conteudo-item">
+        <h4>🌱 Cap. 7 (págs. 161-169)</h4>
+        <ul>
+          <li>Composição × Derivação</li>
+          <li>Justaposição × Aglutinação</li>
+          <li>Plural dos substantivos compostos</li>
+          <li>Plural dos adjetivos compostos</li>
+        </ul>
+      </div>
+
+      <div class="conteudo-item">
+        <h4>🌿 Cap. 8 (págs. 180-193)</h4>
+        <ul>
+          <li>Neologismo e Onomatopeia</li>
+          <li>Gíria, Estrangeirismo e Hibridismo</li>
+          <li>Abreviação e Sigla</li>
+          <li>Ambiguidade sintática</li>
+        </ul>
+      </div>
+
+      <div class="conteudo-item">
+        <h4>🌳 Cap. 9 (págs. 209-219)</h4>
+        <ul>
+          <li>Frase, Frase Nominal e Verbal</li>
+          <li>Período Simples × Composto</li>
+          <li>Locução Verbal (pegadinha!)</li>
+          <li>Sinais de pontuação</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ DICA PARA A MÃE ============ -->
+  <div class="dica-mae">
+    <h2>👩 Dica para a mãe (só você lê!)</h2>
+    <p>Os códigos abaixo liberam os gabaritos do Quiz e do Simulado. Guarde aqui pra quando ela pedir:</p>
+
+    <div class="codigos">
+      <div>
+        <span class="nome">🎯 Quiz</span>
+        <span class="codigo">MED-PT-K7</span>
+      </div>
+      <div>
+        <span class="nome">📝 Simulado</span>
+        <span class="codigo">SIM-PT-X9</span>
+      </div>
+    </div>
+
+    <p><strong>💡 Como funciona:</strong> ela responde tudo, envia, e aí aparece uma barra pedindo o código. Você digita o código e libera o gabarito com explicações para cada questão.</p>
+    <p>Isso é para garantir que ela faça com seriedade primeiro, sem espiar a resposta. 🌱</p>
+  </div>
+
+  <footer class="rodape">
+    🌳 <strong>Bom estudo, jovem aprendiz!</strong> 🌱<br>
+    Kit montado com carinho para você dominar essa matéria. 💚
+  </footer>
+
+</div>
+</body>
+</html>

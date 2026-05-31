@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Leitura Guiada — Português 9º ano</title>
+<style>
+  :root {
+    --verde-header: #2d7a3e;
+    --verde-claro: #5aaf6c;
+    --verde-escuro: #1d5128;
+    --fundo: #f4f9f1;
+    --branco: #ffffff;
+    --texto: #2a2a2a;
+    --cinza: #6b6b6b;
+    --cinza-claro: #e8e8e8;
+    --amarelo-postit: #fff4a3;
+    --vermelho: #c2392b;
+    --laranja: #e07a00;
+    --azul-info: #2c6aa8;
+    --bloqueado: #cccccc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.65;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  .container { max-width: 950px; margin: 0 auto; }
+
+  header.topo {
+    background: linear-gradient(135deg, var(--verde-header), var(--verde-escuro));
+    color: white;
+    padding: 26px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(45,122,62,0.25);
+    margin-bottom: 22px;
+  }
+  header.topo h1 { font-size: 1.9em; margin-bottom: 6px; }
+  header.topo p { opacity: 0.95; font-size: 1.05em; }
+
+  .painel-progresso {
+    background: white;
+    border: 2px solid var(--verde-claro);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .salvamento-info { font-size: 0.92em; color: var(--verde-escuro); flex: 1; min-width: 200px; }
+  .botoes-progresso { display: flex; gap: 8px; flex-wrap: wrap; }
+  .botoes-progresso button {
+    background: var(--verde-header);
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.88em;
+    font-family: inherit;
+  }
+  .botoes-progresso button:hover { background: var(--verde-escuro); }
+  .botoes-progresso button.aviso { background: var(--vermelho); }
+
+  .barra-progresso-geral {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .barra-progresso-geral .info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; color: var(--verde-escuro); }
+  .barra-progresso-geral .barra {
+    height: 14px;
+    background: var(--cinza-claro);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .barra-progresso-geral .preenchido {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-claro), var(--verde-header));
+    width: 0%;
+    transition: width 0.5s;
+    border-radius: 10px;
+  }
+
+  .bloco {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+    transition: opacity 0.3s;
+  }
+  .bloco.bloqueado { opacity: 0.5; pointer-events: none; }
+  .bloco.bloqueado::before {
+    content: "🔒 Complete o bloco anterior para desbloquear";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bloqueado);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  .bloco-cabecalho {
+    background: var(--verde-header);
+    color: white;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bloco-cabecalho h2 { font-size: 1.25em; }
+  .bloco-cabecalho .tag-pag {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.88em;
+  }
+  .bloco-cabecalho.concluido { background: var(--verde-escuro); }
+  .bloco-cabecalho.concluido::after {
+    content: "✓ CONCLUÍDO";
+    background: white;
+    color: var(--verde-escuro);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+
+  .bloco-corpo { padding: 22px; }
+  .bloco-corpo h3 { color: var(--verde-escuro); font-size: 1.15em; margin: 14px 0 8px; }
+
+  .texto-livro {
+    background: var(--fundo);
+    border-left: 5px solid var(--laranja);
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 18px;
+    font-size: 1.02em;
+  }
+  .texto-livro p { margin-bottom: 10px; }
+  .texto-livro p:last-child { margin-bottom: 0; }
+  .texto-livro strong { color: var(--vermelho); }
+  .texto-livro em { color: var(--azul-info); font-style: normal; font-weight: bold; }
+  .texto-livro .ex {
+    background: white;
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 3px solid var(--azul-info);
+    font-family: 'Georgia', serif;
+  }
+
+  .perguntas { margin-top: 18px; }
+  .pergunta-item {
+    background: #fafafa;
+    border: 1px solid var(--cinza-claro);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .pergunta-item .num {
+    display: inline-block;
+    background: var(--verde-header);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-right: 8px;
+  }
+  .pergunta-item .texto-pergunta { font-weight: bold; display: inline; }
+  .pergunta-item textarea {
+    width: 100%;
+    min-height: 70px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    resize: vertical;
+    background: white;
+  }
+  .pergunta-item textarea:focus { outline: none; border-color: var(--verde-claro); }
+  .pergunta-item textarea:disabled { background: #f0f0f0; color: var(--cinza); }
+
+  .resposta-modelo {
+    margin-top: 12px;
+    background: #e8f5ec;
+    border-left: 5px solid var(--verde-header);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    display: none;
+  }
+  .resposta-modelo.visivel { display: block; animation: aparecer 0.4s; }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .resposta-modelo h4 { color: var(--verde-escuro); margin-bottom: 6px; font-size: 0.95em; }
+
+  .acoes-bloco { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-conferir {
+    background: var(--laranja);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .btn-conferir:hover:not(:disabled) { background: #c46d00; transform: translateY(-2px); }
+  .btn-conferir:disabled {
+    background: var(--cinza-claro);
+    color: var(--cinza);
+    cursor: not-allowed;
+  }
+  .btn-concluir {
+    background: var(--verde-header);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    display: none;
+  }
+  .btn-concluir.visivel { display: inline-block; }
+  .btn-concluir:hover { background: var(--verde-escuro); }
+
+  .autoavaliacao {
+    margin-top: 14px;
+    background: #fff8e8;
+    border: 2px dashed var(--laranja);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: none;
+  }
+  .autoavaliacao.visivel { display: block; }
+  .autoavaliacao h4 { color: var(--laranja); margin-bottom: 10px; }
+  .autoavaliacao .opcoes-auto { display: flex; gap: 10px; flex-wrap: wrap; }
+  .autoavaliacao label {
+    background: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid var(--cinza-claro);
+    transition: all 0.2s;
+  }
+  .autoavaliacao label:hover { border-color: var(--laranja); }
+  .autoavaliacao input[type="radio"] { margin-right: 6px; }
+  .autoavaliacao label.selecionado-acertei { background: #d4edc8; border-color: var(--verde-header); }
+  .autoavaliacao label.selecionado-revisar { background: #ffe0d4; border-color: var(--vermelho); }
+
+  .pegadinhas-finais {
+    background: linear-gradient(135deg, #fff4a3, #ffe066);
+    border: 3px solid var(--laranja);
+    border-radius: 16px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(224,122,0,0.2);
+  }
+  .pegadinhas-finais h2 { color: var(--vermelho); font-size: 1.4em; margin-bottom: 14px; }
+  .pegadinhas-finais ul { margin-left: 22px; }
+  .pegadinhas-finais li { margin-bottom: 10px; color: #5a3500; }
+  .pegadinhas-finais strong { color: var(--vermelho); }
+
+  .resumo-final {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom: 22px;
+  }
+  .resumo-final h2 { color: var(--verde-escuro); margin-bottom: 14px; }
+  .resumo-final .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .resumo-final .stat {
+    background: var(--fundo);
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .resumo-final .stat .num { font-size: 2em; font-weight: bold; color: var(--verde-header); }
+  .resumo-final .stat .lbl { font-size: 0.9em; color: var(--cinza); }
+
+  .conclusao-final {
+    background: linear-gradient(135deg, var(--verde-header), var(--verde-escuro));
+    color: white;
+    border-radius: 16px;
+    padding: 30px 25px;
+    text-align: center;
+    margin-bottom: 22px;
+    display: none;
+  }
+  .conclusao-final.visivel { display: block; animation: aparecer 0.6s; }
+  .conclusao-final h2 { font-size: 1.8em; margin-bottom: 10px; }
+  .conclusao-final .estrelas { font-size: 3em; margin: 15px 0; }
+
+  footer.rodape { text-align: center; color: var(--cinza); padding: 20px; font-size: 0.9em; }
+
+  @media (max-width: 600px) {
+    header.topo h1 { font-size: 1.4em; }
+    .bloco-cabecalho h2 { font-size: 1.05em; }
+    .pergunta-item .num { width: 24px; height: 24px; line-height: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topo">
+    <h1>📖 Leitura Guiada</h1>
+    <p>Português 9º ano — Caps. 7, 8 e 9 (gramática)</p>
+  </header>
+
+  <div class="painel-progresso">
+    <div class="salvamento-info" id="info-salvamento">💾 Carregando seu progresso…</div>
+    <div class="botoes-progresso">
+      <button onclick="exportarProgresso()">📥 Exportar</button>
+      <button onclick="document.getElementById('importar-arquivo').click()">📤 Importar</button>
+      <input type="file" id="importar-arquivo" accept=".json" style="display:none" onchange="importarProgresso(event)">
+      <button class="aviso" onclick="zerarTudo()">🗑️ Zerar</button>
+    </div>
+  </div>
+
+  <div class="barra-progresso-geral">
+    <div class="info">
+      <span>📊 Seu progresso</span>
+      <span id="texto-progresso">0 de 8 blocos concluídos</span>
+    </div>
+    <div class="barra">
+      <div class="preenchido" id="barra-preenchida"></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco" id="bloco-1" data-num="1">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 1 — O que é composição</h2>
+      <span class="tag-pag">Cap. 7 | págs. 161-162</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>Chamamos <strong>compostas</strong> as palavras que se formam a partir da combinação de duas ou mais palavras primitivas, ou seja, de dois ou mais <em>radicais</em>.</p>
+        <p>A composição pode se dar por <strong>justaposição</strong> ou <strong>aglutinação</strong>.</p>
+        <p>A diferença entre a composição e a derivação está justamente no número de radicais. Enquanto a derivação emprega um radical com afixos para ampliar, modificar ou inverter o sentido original, criando novas palavras, a composição une o sentido dos radicais e com eles compõe novas palavras.</p>
+        <div class="ex">Exemplo de composição: <em>passatempo</em> = passa + tempo (dois radicais)</div>
+        <div class="ex">Exemplo de derivação: <em>infeliz</em> = in + feliz (um radical + prefixo)</div>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">O que precisa ter uma palavra para ser considerada COMPOSTA?</span>
+          <textarea data-bloco="1" data-perg="1" placeholder="Escreva sua resposta aqui (mínimo 3 caracteres)..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Uma palavra composta precisa ter <strong>dois ou mais radicais</strong> (duas ou mais palavras primitivas unidas). Por exemplo, "passatempo" tem dois radicais: "passa" + "tempo".</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Qual é a diferença principal entre composição e derivação?</span>
+          <textarea data-bloco="1" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>A diferença está no <strong>número de radicais</strong>. Na <strong>derivação</strong> tem apenas UM radical, que recebe afixos (prefixos ou sufixos) — como em "infeliz" (in + feliz). Na <strong>composição</strong> tem DOIS ou MAIS radicais unidos — como em "passatempo" (passa + tempo).</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Quais são os dois tipos de composição?</span>
+          <textarea data-bloco="1" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Os dois tipos são <strong>justaposição</strong> e <strong>aglutinação</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(1)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(1)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="1">
+          <label><input type="radio" name="auto1" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto1" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto1" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco bloqueado" id="bloco-2" data-num="2">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 2 — Justaposição vs. Aglutinação</h2>
+      <span class="tag-pag">Cap. 7 | pág. 161</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p><strong>Por justaposição:</strong> ocorre quando as palavras primitivas são simplesmente associadas (justapostas), <em>sem alteração fonética</em> do radical de nenhuma delas.</p>
+        <div class="ex">Exemplos: <em>segunda-feira, pé-de-cabra, tira-teima, meio-campo, batata-doce</em></div>
+        <p><strong>Por aglutinação:</strong> ocorre quando, ao associar palavras primitivas para compor uma nova, <em>há perdas e adaptações fonéticas</em> dos radicais de origem.</p>
+        <div class="ex">Exemplos:<br>Vinagre = vinho + acre (perdeu sons)<br>Fidalgo = filho + de + algo (muita perda)<br>Boquiaberto = boca + aberta (perdeu o "a")</div>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Na justaposição, o que acontece com as palavras originais?</span>
+          <textarea data-bloco="2" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Na justaposição, as palavras originais ficam <strong>inteiras</strong>, sem perder nenhuma letra ou som. Elas são apenas "coladas" uma na outra, às vezes com hífen, às vezes não. Ex: "segunda-feira" (segunda + feira, as duas inteiras).</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Na aglutinação, o que acontece com as palavras originais?</span>
+          <textarea data-bloco="2" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Na aglutinação, as palavras <strong>perdem letras ou sons</strong> quando se juntam. Ex: "vinagre" perdeu pedaços de "vinho" e "acre"; "boquiaberto" perdeu o "a" final de "boca".</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Crie um truque pessoal para diferenciar justaposição de aglutinação na hora da prova.</span>
+          <textarea data-bloco="2" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo (exemplo):</h4>
+            <p>Truque: olho a palavra composta e tento "separar" as palavras originais. Se as duas aparecem inteirinhas, é <strong>justaposição</strong>. Se eu vejo que alguma letra sumiu no caminho, é <strong>aglutinação</strong>.</p>
+            <p>Ex: "girassol" → gira + sol (inteiras) → justaposição</p>
+            <p>Ex: "planalto" → plano + alto (sumiu o "o" de plano) → aglutinação</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(2)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(2)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="2">
+          <label><input type="radio" name="auto2" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto2" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto2" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco bloqueado" id="bloco-3" data-num="3">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 3 — Plural dos substantivos compostos</h2>
+      <span class="tag-pag">Cap. 7 | pág. 163</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>Pluralizar palavra composta tem regras especiais. As principais são:</p>
+        <p>• <strong>Verbos e advérbios não se pluralizam</strong> na formação de compostos. Por isso: cata-vento → cata-ventos; marca-texto → marca-textos; guarda-chuva → guarda-chuvas; abaixo-assinado → abaixo-assinados; sempre-viva → sempre-vivas.</p>
+        <p>• Na <strong>repetição de palavras</strong> ou onomatopeias, apenas <em>a segunda</em> palavra é pluralizada. Ex: tico-tico → tico-ticos; reco-reco → reco-recos; tique-taque → tique-taques; corre-corre → corre-corres.</p>
+        <p>• Em substantivos formados com as <strong>preposições "sem", "de" e "do"</strong>, apenas <em>a primeira</em> palavra é pluralizada. Ex: pé de moleque → pés de moleque; mula sem cabeça → mulas sem cabeça; pimenta-do-reino → pimentas-do-reino.</p>
+        <p>• Quando o <strong>segundo elemento indica finalidade ou aparência</strong> do primeiro, pode-se pluralizar os dois ou só o primeiro. Ex: banana-maçã → bananas-maçã (ou bananas-maçãs); salário-família → salários-família; couve-flor → couves-flores; navio-escola → navios-escola.</p>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Por que "guarda-chuva" no plural fica "guarda-chuvas" e não "guardas-chuvas"?</span>
+          <textarea data-bloco="3" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Porque "guarda" nessa palavra é um <strong>verbo</strong> (a coisa que guarda da chuva). E verbos <strong>não se pluralizam</strong> dentro de palavras compostas. Por isso só a segunda parte ("chuva") vai para o plural: guarda-<strong>chuvas</strong>.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Como fica o plural de "pé de moleque" e por quê?</span>
+          <textarea data-bloco="3" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Fica <strong>"pés de moleque"</strong>. Quando a palavra composta tem as preposições "sem", "de" ou "do", apenas a <strong>primeira parte</strong> vai para o plural. Por isso "pé" vira "pés", mas "moleque" continua igual.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Como ficam, no plural, as palavras "tico-tico" e "couve-flor"? Explique a regra de cada uma.</span>
+          <textarea data-bloco="3" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p><strong>Tico-tico → tico-ticos:</strong> é repetição da mesma palavra, então só a segunda pluraliza.</p>
+            <p><strong>Couve-flor → couves-flores</strong> (ou "couves-flor"): aqui as duas partes são substantivos e o segundo não indica finalidade nem aparência específica, então as duas pluralizam.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(3)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(3)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="3">
+          <label><input type="radio" name="auto3" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto3" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto3" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="bloco bloqueado" id="bloco-4" data-num="4">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 4 — Plural dos adjetivos compostos</h2>
+      <span class="tag-pag">Cap. 7 | págs. 164-165</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>Os adjetivos compostos têm regras diferentes dos substantivos compostos:</p>
+        <p>• Em compostos formados por <strong>dois adjetivos</strong>, pluraliza-se apenas o <em>último elemento</em>. Ex: verde-claro → verde-claros; socioeconômico → socioeconômicos; médico-hospitalar → médico-hospitalares.</p>
+        <p>• São <strong>invariáveis</strong> os adjetivos compostos cujo <em>elemento final é um substantivo</em>. Ex: verde-bandeira → verde-bandeira; amarelo-canário → amarelo-canário.</p>
+        <p>• São <strong>invariáveis</strong> os adjetivos compostos formados pela estrutura <em>cor + de + substantivo</em>. Ex: cor-de-rosa, cor de terra (não mudam no plural).</p>
+        <p>• <strong>Casos especiais</strong>: azul-celeste e azul-marinho são invariáveis. Mas luso-brasileiro pluraliza normalmente (luso-brasileiros).</p>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Por que "camisetas verde-claras" pluraliza só a segunda palavra ("claras"), mas "camisas verde-musgo" não pluraliza nenhuma?</span>
+          <textarea data-bloco="4" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Porque em "verde-claras", os <strong>dois elementos são adjetivos</strong> (verde + claro), e a regra diz que só o último vai para o plural.</p>
+            <p>Já em "verde-musgo", o segundo elemento ("musgo") é um <strong>substantivo</strong>. Quando o final é substantivo, o adjetivo composto fica <strong>invariável</strong> (não muda no plural).</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Como ficam no plural: vestidos azul-marinho e blusas cor-de-rosa? Explique.</span>
+          <textarea data-bloco="4" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Ficam exatamente assim: <strong>"vestidos azul-marinho"</strong> e <strong>"blusas cor-de-rosa"</strong>. Os dois são <strong>invariáveis</strong>:</p>
+            <p>• "azul-marinho" é um caso especial — sempre fica igual.</p>
+            <p>• "cor-de-rosa" tem a estrutura "cor + de + substantivo", e nesses casos o adjetivo composto não muda.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(4)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(4)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="4">
+          <label><input type="radio" name="auto4" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto4" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto4" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 5 -->
+  <div class="bloco bloqueado" id="bloco-5" data-num="5">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 5 — Formação de palavras: outros processos</h2>
+      <span class="tag-pag">Cap. 8 | págs. 185-187</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>Além da derivação e da composição, existem outros mecanismos de criação de palavras:</p>
+        <p>• <strong>Neologismo</strong>: criação de palavras novas, geralmente para se expressar de forma mais lúdica ou poética. Ex: <em>"Avodeidade"</em> (palavra inventada para o conceito de ser avó).</p>
+        <p>• <strong>Onomatopeia</strong>: palavras criadas para representar sons. Ex: <em>"Tibum!"</em> (som de pular na piscina).</p>
+        <p>• <strong>Gíria</strong>: palavras criadas por grupos sociais ou profissionais e incorporadas ao vocabulário comum. Ex: <em>"encaçapar"</em> (gíria de pescador).</p>
+        <p>• <strong>Estrangeirismo</strong>: empréstimo de palavras de outras línguas. Ex: <em>"Meu avô é expert em carnes!"</em> (do inglês).</p>
+        <p>• <strong>Hibridismo</strong>: união de elementos (radicais e afixos) de línguas diferentes. Ex: <em>televisão</em> = tele (grego) + visão (latim).</p>
+        <p>• <strong>Abreviação (ou redução)</strong>: nova palavra formada a partir do encurtamento de outra. Ex: <em>foto</em> (de fotografia).</p>
+        <p>• <strong>Sigla</strong>: as iniciais de várias palavras se juntam para formar um novo vocábulo. Ex: <em>OVNI</em> = Objeto Voador Não Identificado.</p>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Qual é a diferença entre SIGLA e ABREVIAÇÃO?</span>
+          <textarea data-bloco="5" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>A <strong>sigla</strong> é formada pelas <strong>letras iniciais de VÁRIAS palavras</strong> juntas. Ex: ENEM = Exame Nacional do Ensino Médio.</p>
+            <p>A <strong>abreviação</strong> é o encurtamento de <strong>UMA única palavra</strong>. Ex: foto (de fotografia); moto (de motocicleta).</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">O que é HIBRIDISMO? Dê um exemplo e explique.</span>
+          <textarea data-bloco="5" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Hibridismo é a união de elementos (radicais ou afixos) de <strong>línguas diferentes</strong> para formar uma palavra nova.</p>
+            <p>Exemplo: <strong>"televisão"</strong> = "tele" (do grego, significa distância) + "visão" (do latim, significa ver). Como junta grego com latim, é hibridismo.</p>
+            <p>Outro exemplo: "sambódromo" = samba (português) + dromo (grego).</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Quando uma palavra como "show" passa a significar "muito legal" (ex: "Meu avô é show!"), o que mudou? Foi criada uma palavra nova?</span>
+          <textarea data-bloco="5" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Não foi criada uma palavra nova — a palavra "show" já existia como estrangeirismo (significava "espetáculo"). O que mudou foi o <strong>sentido</strong> dela. Não é questão lexical (vocabulário), é questão <strong>semântica</strong> (sentido). A mesma palavra ganhou um novo uso.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(5)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(5)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="5">
+          <label><input type="radio" name="auto5" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto5" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto5" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 6 -->
+  <div class="bloco bloqueado" id="bloco-6" data-num="6">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 6 — Ambiguidade sintática</h2>
+      <span class="tag-pag">Cap. 8 | pág. 181</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>A <strong>ambiguidade</strong> é a possibilidade de um enunciado ser interpretado de mais de uma forma. Ela pode ser um recurso expressivo, em textos literários ou publicitários, mas pode ser prejudicial em textos que precisam comunicar com clareza e precisão.</p>
+        <p>Um dos elementos coesivos que podem gerar ambiguidade, se não houver um referente bem explícito, é o <strong>pronome</strong>. Veja o exemplo:</p>
+        <div class="ex">"A avó de Maria abriu <em>seu</em> novo livro para contar histórias."</div>
+        <p>De quem era o livro: da avó de Maria ou de Maria? O pronome não aponta para um referente único.</p>
+        <p>Outra causa comum de ambiguidade são os <strong>advérbios</strong> mal posicionados. O sentido de termos como advérbios e locuções pode recair sobre um adjetivo, um verbo, outro advérbio e até sobre toda a sentença.</p>
+        <div class="ex">"Brinco <em>sempre</em> com a minha irmã mais nova."<br>O advérbio "sempre" pode se referir à ação de brincar (frequência) ou ao fato de excluir outras pessoas da brincadeira.</div>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">O que é ambiguidade sintática? Quando ela é boa e quando é ruim?</span>
+          <textarea data-bloco="6" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Ambiguidade sintática é quando uma frase pode ser <strong>interpretada de mais de uma maneira</strong>, por causa de como as palavras foram organizadas.</p>
+            <p>É <strong>boa</strong> em textos artísticos, poéticos, publicitários ou em piadas — onde a dupla interpretação cria humor ou expressividade.</p>
+            <p>É <strong>ruim</strong> em textos que precisam ser claros e objetivos (jornalismo, ciência, instruções, prova escolar), porque pode confundir o leitor.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Por que a frase "A avó de Maria abriu seu novo livro" é ambígua? Como você reescreveria para desfazer a ambiguidade?</span>
+          <textarea data-bloco="6" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Ela é ambígua porque o pronome <strong>"seu"</strong> pode se referir tanto à avó quanto à Maria — não fica claro de quem é o livro.</p>
+            <p>Para desfazer, posso reescrever assim:</p>
+            <p>• "A avó de Maria abriu <strong>o próprio</strong> livro novo para contar histórias." (deixa claro que é da avó)</p>
+            <p>• "A avó de Maria abriu <strong>o livro da neta</strong> para contar histórias." (deixa claro que é da Maria)</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Cite duas causas principais de ambiguidade nas frases, segundo o livro.</span>
+          <textarea data-bloco="6" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>1. <strong>Pronome sem referente claro</strong> — quando um pronome (como "seu", "sua", "que") pode apontar para mais de uma pessoa ou coisa.</p>
+            <p>2. <strong>Advérbio mal posicionado</strong> — quando um advérbio (como "sempre", "frequentemente") pode se referir a partes diferentes da frase, mudando o sentido.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(6)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(6)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="6">
+          <label><input type="radio" name="auto6" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto6" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto6" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 7 -->
+  <div class="bloco bloqueado" id="bloco-7" data-num="7">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 7 — Frase, frase nominal e frase verbal</h2>
+      <span class="tag-pag">Cap. 9 | pág. 209</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p><strong>Frase</strong> é um enunciado que, em determinada situação de comunicação, tem sentido para os interlocutores.</p>
+        <p>Por exemplo, a placa "Pare" é uma frase em um cruzamento, mas não é uma frase se colocada em uma festa, onde se espera que as pessoas conversem, dancem e se divirtam. É preciso garantir um contexto significativo para a produção de frases.</p>
+        <p>Uma frase pode possuir uma, duas ou mais palavras.</p>
+        <p>De acordo com o tipo de palavras que compõem uma frase, ela recebe diferentes classificações:</p>
+        <p>• <strong>Frase verbal</strong>: frase com verbo conjugado. Ex: "Você auxiliou a pessoa com deficiência?"</p>
+        <p>• <strong>Frase nominal</strong>: frase sem verbo expresso. Ex: "Claro!", "Que surpresa!"</p>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Em que situação a palavra "Pare" é uma frase? E em que situação não é?</span>
+          <textarea data-bloco="7" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>"Pare" <strong>é uma frase</strong> quando aparece num cruzamento, porque tem sentido completo naquele contexto: significa "pare o carro".</p>
+            <p>"Pare" <strong>não é uma frase</strong> se aparecer numa festa onde as pessoas estão conversando — ali, sem contexto que faça sentido, é só uma palavra solta.</p>
+            <p>Para ser frase, o enunciado precisa ter sentido na situação de comunicação.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">Qual é a diferença entre frase nominal e frase verbal?</span>
+          <textarea data-bloco="7" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>A diferença está na presença do <strong>verbo</strong>:</p>
+            <p>• <strong>Frase nominal</strong>: NÃO tem verbo. Ex: "Que surpresa!", "Silêncio!", "Claro!"</p>
+            <p>• <strong>Frase verbal</strong>: TEM pelo menos um verbo conjugado. Ex: "Você auxiliou a pessoa com deficiência?"</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">"Mitos na contratação de uma pessoa com deficiência." é uma frase? Se sim, é nominal ou verbal? Por quê?</span>
+          <textarea data-bloco="7" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Sim, é uma frase, porque tem sentido completo (faz sentido como título ou tópico).</p>
+            <p>É uma <strong>frase nominal</strong>, porque <strong>não tem nenhum verbo</strong>. As palavras "mitos", "contratação", "pessoa", "deficiência" são substantivos. Nenhum verbo aparece.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(7)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(7)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="7">
+          <label><input type="radio" name="auto7" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto7" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto7" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 8 -->
+  <div class="bloco bloqueado" id="bloco-8" data-num="8">
+    <div class="bloco-cabecalho">
+      <h2>📘 Bloco 8 — Período simples e composto + locução verbal</h2>
+      <span class="tag-pag">Cap. 9 | págs. 209-210</span>
+    </div>
+    <div class="bloco-corpo">
+      <h3>📄 Trecho do livro</h3>
+      <div class="texto-livro">
+        <p>As frases verbais são chamadas de <strong>períodos</strong>:</p>
+        <p>• <strong>Período simples</strong>: a frase verbal que contém apenas um verbo ou que possui uma <em>locução verbal com valor de um único verbo</em>. Ex: "A palestrante apresentou diversas estratégias." (um verbo) / "As pessoas estão reagindo bem." (locução = um verbo).</p>
+        <p>• <strong>Período composto</strong>: a frase verbal que contém mais de um verbo. Ex: "Cuidado também é estar junto." (dois verbos).</p>
+        <p>Cada verbo de um período demarca a presença de uma <strong>oração</strong>. Um período composto que possui dois verbos apresenta duas orações; três verbos, três orações.</p>
+        <p>Fique atento às <strong>locuções verbais</strong>. Aquelas que podem ser trocadas por um único verbo determinam um período simples. Confira:</p>
+        <div class="ex">"Ele vai distribuir panfletos?" → "vai distribuir" = "distribuirá" → <strong>Período simples</strong></div>
+        <div class="ex">"Eu não sei dizer." → "sei dizer" = dois verbos independentes → <strong>Período composto</strong></div>
+      </div>
+
+      <h3>✏️ Responda com suas palavras</h3>
+      <div class="perguntas">
+        <div class="pergunta-item">
+          <span class="num">1</span>
+          <span class="texto-pergunta">Como diferenciar um período simples de um período composto?</span>
+          <textarea data-bloco="8" data-perg="1" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>É só <strong>contar os verbos</strong>:</p>
+            <p>• Se tiver <strong>1 verbo</strong> (ou uma locução verbal que vale por um verbo só) → <strong>período simples</strong>.</p>
+            <p>• Se tiver <strong>2 ou mais verbos</strong> independentes → <strong>período composto</strong>.</p>
+            <p>Cada verbo demarca uma oração. Então 2 verbos = 2 orações; 3 verbos = 3 orações.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">2</span>
+          <span class="texto-pergunta">O que é uma locução verbal? Por que ela é importante na hora de classificar um período?</span>
+          <textarea data-bloco="8" data-perg="2" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Uma <strong>locução verbal</strong> é quando dois verbos juntos funcionam como UM único verbo. Ex: "vai distribuir" = "distribuirá" (vale por um verbo só).</p>
+            <p>Ela é importante porque, mesmo tendo 2 verbos escritos, a locução conta como <strong>1 verbo</strong>. Por isso o período continua sendo <strong>simples</strong>, e não composto. Se a pessoa contar errado, pode classificar errado.</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">3</span>
+          <span class="texto-pergunta">Explique o "teste da troca" para descobrir se uma locução verbal vale por um verbo só.</span>
+          <textarea data-bloco="8" data-perg="3" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>O teste é o seguinte: tente <strong>trocar os dois verbos por um único verbo</strong> com o mesmo sentido.</p>
+            <p>• Se der para trocar → é locução verbal → <strong>período simples</strong>.<br>Ex: "Vai distribuir" → "distribuirá" ✓ (locução)</p>
+            <p>• Se NÃO der para trocar → são 2 verbos independentes → <strong>período composto</strong>.<br>Ex: "Sei dizer" → não dá pra trocar por 1 verbo só → 2 orações</p>
+          </div>
+        </div>
+
+        <div class="pergunta-item">
+          <span class="num">4</span>
+          <span class="texto-pergunta">Quantas orações tem o período: "Quando ouço você, percebo a importância da sua reivindicação."? Por quê?</span>
+          <textarea data-bloco="8" data-perg="4" placeholder="Escreva sua resposta aqui..."></textarea>
+          <div class="resposta-modelo">
+            <h4>✅ Resposta modelo:</h4>
+            <p>Tem <strong>2 orações</strong>, porque tem <strong>2 verbos</strong> independentes: "ouço" e "percebo". Cada verbo demarca uma oração. Por isso esse é um <strong>período composto</strong> com duas orações.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acoes-bloco">
+        <button class="btn-conferir" disabled onclick="conferir(8)">🔍 Conferir respostas</button>
+        <button class="btn-concluir" onclick="concluir(8)">✅ Marcar bloco como concluído</button>
+      </div>
+
+      <div class="autoavaliacao">
+        <h4>🤔 Como você se saiu nesse bloco?</h4>
+        <div class="opcoes-auto" data-bloco="8">
+          <label><input type="radio" name="auto8" value="acertei"><span>✅ Acertei tudo</span></label>
+          <label><input type="radio" name="auto8" value="quase"><span>🟡 Acertei quase tudo</span></label>
+          <label><input type="radio" name="auto8" value="revisar"><span>🔴 Preciso revisar</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEGADINHAS -->
+  <div class="pegadinhas-finais">
+    <h2>⚠️ Pegadinhas mais comuns na prova</h2>
+    <ul>
+      <li><strong>Guarda-chuva ou guardas-chuvas?</strong> Quando "guarda" é VERBO (a coisa que guarda), não pluraliza. Plural correto: <strong>guarda-chuvas</strong>. Mas em "guarda-noturno" (pessoa, o vigia), "guarda" é SUBSTANTIVO e pluraliza: <strong>guardas-noturnos</strong>.</li>
+      <li><strong>Locução verbal engana!</strong> "Ele vai estudar" parece ter 2 verbos, mas "vai estudar" = "estudará" → locução = 1 verbo → <strong>período simples</strong>.</li>
+      <li><strong>Adjetivo composto com SUBSTANTIVO no final NÃO MUDA</strong>: camisetas verde-bandeira (e não "verde-bandeiras"), porque "bandeira" é substantivo.</li>
+      <li><strong>Cor + de + substantivo = invariável</strong>: blusas cor-de-rosa, não "cor-de-rosas".</li>
+      <li><strong>Aglutinação tem PERDA, justaposição NÃO</strong>: planalto (plano+alto, perdeu o "o") = aglutinação | guarda-chuva (inteiras) = justaposição.</li>
+      <li><strong>Sigla ≠ Abreviação</strong>: sigla pega letras iniciais de VÁRIAS palavras (ENEM, ONU). Abreviação encurta UMA palavra só (foto, moto).</li>
+      <li><strong>Frase pode ter UMA palavra só</strong> ("Silêncio!", "Pare!") — desde que tenha sentido no contexto. Tamanho não importa.</li>
+      <li><strong>Hibridismo = 2 LÍNGUAS diferentes</strong>: televisão (grego + latim), sambódromo (português + grego). Não confunda com composição comum (que usa só português).</li>
+    </ul>
+  </div>
+
+  <div class="resumo-final">
+    <h2>📊 Sua autoavaliação</h2>
+    <p style="color: var(--cinza);">Veja como você se saiu em cada bloco — isso ajuda a saber o que ainda precisa revisar.</p>
+    <div class="stats" id="stats-final"></div>
+  </div>
+
+  <div class="conclusao-final" id="conclusao-final">
+    <div class="estrelas">⭐⭐⭐</div>
+    <h2>🎉 Parabéns, jovem aprendiz!</h2>
+    <p>Você concluiu todos os 8 blocos da Leitura Guiada!</p>
+    <p>Agora você está pronto(a) para encarar o Quiz e o Simulado. 📚</p>
+  </div>
+
+  <footer class="rodape">
+    📖 Leitura Guiada de Português — caps. 7, 8 e 9 — 9º ano
+  </footer>
+</div>
+
+<script>
+  const CHAVE = 'leitura_guiada_portugues_v1';
+  const TOTAL_BLOCOS = 8;
+  let estado = { respostas: {}, conferidos: [], concluidos: [], autoaval: {}, data: null };
+
+  function checarPreenchimento(bloco) {
+    const textareas = document.querySelectorAll(`textarea[data-bloco="${bloco}"]`);
+    const todosOk = Array.from(textareas).every(t => t.value.trim().length >= 3);
+    const btn = document.querySelector(`#bloco-${bloco} .btn-conferir`);
+    if (btn) btn.disabled = !todosOk;
+  }
+
+  document.querySelectorAll('textarea').forEach(t => {
+    t.addEventListener('input', () => {
+      const bloco = t.dataset.bloco;
+      const perg = t.dataset.perg;
+      estado.respostas[`${bloco}_${perg}`] = t.value;
+      checarPreenchimento(bloco);
+      salvar();
+    });
+  });
+
+  function conferir(numBloco) {
+    const bloco = document.getElementById(`bloco-${numBloco}`);
+    bloco.querySelectorAll('.resposta-modelo').forEach(r => r.classList.add('visivel'));
+    bloco.querySelectorAll('textarea').forEach(t => t.disabled = true);
+    bloco.querySelector('.autoavaliacao').classList.add('visivel');
+    bloco.querySelector('.btn-concluir').classList.add('visivel');
+    bloco.querySelector('.btn-conferir').style.display = 'none';
+    if (!estado.conferidos.includes(numBloco)) estado.conferidos.push(numBloco);
+    salvar();
+    bloco.querySelector('.autoavaliacao').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  document.querySelectorAll('.opcoes-auto').forEach(opc => {
+    opc.addEventListener('change', (e) => {
+      const bloco = opc.dataset.bloco;
+      const valor = e.target.value;
+      estado.autoaval[bloco] = valor;
+      opc.querySelectorAll('label').forEach(l => l.classList.remove('selecionado-acertei','selecionado-revisar'));
+      const labelSelecionado = e.target.closest('label');
+      if (valor === 'acertei' || valor === 'quase') labelSelecionado.classList.add('selecionado-acertei');
+      else if (valor === 'revisar') labelSelecionado.classList.add('selecionado-revisar');
+      atualizarStats();
+      salvar();
+    });
+  });
+
+  function concluir(numBloco) {
+    if (!estado.concluidos.includes(numBloco)) estado.concluidos.push(numBloco);
+    const bloco = document.getElementById(`bloco-${numBloco}`);
+    bloco.querySelector('.bloco-cabecalho').classList.add('concluido');
+    bloco.querySelector('.btn-concluir').style.display = 'none';
+    const proximo = document.getElementById(`bloco-${numBloco+1}`);
+    if (proximo) {
+      proximo.classList.remove('bloqueado');
+      proximo.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      document.getElementById('conclusao-final').classList.add('visivel');
+      document.getElementById('conclusao-final').scrollIntoView({behavior:'smooth'});
+    }
+    atualizarProgresso();
+    atualizarStats();
+    salvar();
+  }
+
+  function atualizarProgresso() {
+    const concl = estado.concluidos.length;
+    const pct = (concl / TOTAL_BLOCOS) * 100;
+    document.getElementById('barra-preenchida').style.width = pct + '%';
+    document.getElementById('texto-progresso').textContent = `${concl} de ${TOTAL_BLOCOS} blocos concluídos`;
+  }
+
+  function atualizarStats() {
+    const stats = document.getElementById('stats-final');
+    let acertou = 0, quase = 0, revisar = 0;
+    Object.values(estado.autoaval).forEach(v => {
+      if (v === 'acertei') acertou++;
+      else if (v === 'quase') quase++;
+      else if (v === 'revisar') revisar++;
+    });
+    stats.innerHTML = `
+      <div class="stat"><div class="num">${acertou}</div><div class="lbl">✅ Acertei tudo</div></div>
+      <div class="stat"><div class="num">${quase}</div><div class="lbl">🟡 Quase tudo</div></div>
+      <div class="stat"><div class="num">${revisar}</div><div class="lbl">🔴 Preciso revisar</div></div>
+      <div class="stat"><div class="num">${estado.concluidos.length}/${TOTAL_BLOCOS}</div><div class="lbl">📚 Concluídos</div></div>
+    `;
+  }
+
+  function salvar() {
+    estado.data = new Date().toISOString();
+    localStorage.setItem(CHAVE, JSON.stringify(estado));
+    atualizarInfoSalvamento();
+  }
+
+  function atualizarInfoSalvamento() {
+    const info = document.getElementById('info-salvamento');
+    if (estado.data) {
+      const d = new Date(estado.data);
+      info.innerHTML = '💾 Último salvamento: <strong>' + d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + '</strong>';
+    } else {
+      info.innerHTML = '💾 Nenhum progresso salvo ainda. Comece a estudar! 📖';
+    }
+  }
+
+  function restaurar() {
+    try {
+      const dados = localStorage.getItem(CHAVE);
+      if (!dados) { atualizarInfoSalvamento(); atualizarStats(); return; }
+      estado = JSON.parse(dados);
+      if (!estado.respostas) estado.respostas = {};
+      if (!estado.conferidos) estado.conferidos = [];
+      if (!estado.concluidos) estado.concluidos = [];
+      if (!estado.autoaval) estado.autoaval = {};
+      Object.keys(estado.respostas).forEach(k => {
+        const [bloco, perg] = k.split('_');
+        const t = document.querySelector(`textarea[data-bloco="${bloco}"][data-perg="${perg}"]`);
+        if (t) t.value = estado.respostas[k];
+      });
+      estado.conferidos.forEach(n => {
+        const bloco = document.getElementById(`bloco-${n}`);
+        if (!bloco) return;
+        bloco.querySelectorAll('.resposta-modelo').forEach(r => r.classList.add('visivel'));
+        bloco.querySelectorAll('textarea').forEach(t => t.disabled = true);
+        bloco.querySelector('.autoavaliacao').classList.add('visivel');
+        bloco.querySelector('.btn-concluir').classList.add('visivel');
+        bloco.querySelector('.btn-conferir').style.display = 'none';
+      });
+      estado.concluidos.forEach(n => {
+        const bloco = document.getElementById(`bloco-${n}`);
+        if (!bloco) return;
+        bloco.querySelector('.bloco-cabecalho').classList.add('concluido');
+        bloco.querySelector('.btn-concluir').style.display = 'none';
+        const proximo = document.getElementById(`bloco-${n+1}`);
+        if (proximo) proximo.classList.remove('bloqueado');
+      });
+      Object.keys(estado.autoaval).forEach(b => {
+        const valor = estado.autoaval[b];
+        const radio = document.querySelector(`input[name="auto${b}"][value="${valor}"]`);
+        if (radio) {
+          radio.checked = true;
+          const label = radio.closest('label');
+          if (valor === 'acertei' || valor === 'quase') label.classList.add('selecionado-acertei');
+          else if (valor === 'revisar') label.classList.add('selecionado-revisar');
+        }
+      });
+      for (let i=1; i<=TOTAL_BLOCOS; i++) checarPreenchimento(i);
+      atualizarProgresso();
+      atualizarStats();
+      atualizarInfoSalvamento();
+      if (estado.concluidos.length === TOTAL_BLOCOS) {
+        document.getElementById('conclusao-final').classList.add('visivel');
+      }
+    } catch(e) { console.error('Erro ao restaurar:', e); }
+  }
+
+  function exportarProgresso() {
+    const blob = new Blob([JSON.stringify(estado, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'leitura_guiada_progresso.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarProgresso(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = (e) => {
+      try {
+        const dados = JSON.parse(e.target.result);
+        localStorage.setItem(CHAVE, JSON.stringify(dados));
+        location.reload();
+      } catch(err) { alert('Arquivo inválido.'); }
+    };
+    leitor.readAsText(arquivo);
+  }
+
+  function zerarTudo() {
+    if (confirm('Tem certeza que quer zerar TODO o progresso? Essa ação não pode ser desfeita.')) {
+      localStorage.removeItem(CHAVE);
+      location.reload();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { restaurar(); atualizarStats(); });
+</script>
+</body>
+</html>
